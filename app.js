@@ -172,17 +172,18 @@ function lines() {
 function step3() {
   $("#bkT").textContent = S.kind === "proposal" ? "Resumen de solicitud" : "Resumen de reserva";
   const L = lines();
+  const title = S.kind === "proposal" ? "Solicitud de propuesta" : "Nueva reserva";
+  const msg = `*${CONFIG.brand} — ${title}*\n\n` + L.map(([a, b]) => `*${a}:* ${b}`).join("\n") + "\n\nEstado: pendiente de confirmación.";
+  const href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
   body.innerHTML = dots(3) + `<div class="sum">${L.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}<div><span>Estado</span><b class="st">Pendiente de confirmación</b></div></div>
 <p class="note" style="margin:0 0 6px">Aún no es una reserva confirmada: te confirmamos fecha y fotógrafo asignado por WhatsApp. No se realiza ningún pago en línea.</p>
-<div class="row"><button class="btn" id="b1">Editar</button><button class="btn p" id="b2">Enviar por WhatsApp</button></div>`;
+<p class="note" style="margin:0 0 6px">Si WhatsApp no se abre, escríbenos al <b style="user-select:all">${fmtWa()}</b>.</p>
+<div class="row"><button class="btn" id="b1">Editar</button><a class="btn p" id="b2" href="${esc(href)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
   $("#b1").onclick = step2;
-  $("#b2").onclick = () => {
-    const title = S.kind === "proposal" ? "Solicitud de propuesta" : "Nueva reserva";
-    const msg = `*${CONFIG.brand} — ${title}*\n\n` + L.map(([a, b]) => `*${a}:* ${b}`).join("\n") + "\n\nEstado: pendiente de confirmación.";
-    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  };
 }
+function fmtWa() { const n = CONFIG.whatsapp.replace(/\D/g, "").slice(-10); return `${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6)}` }
 
 /* Animación de aparición */
+document.documentElement.classList.add("js");
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .12 });
 $$(".rv").forEach(el => io.observe(el));
