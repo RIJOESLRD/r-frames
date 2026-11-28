@@ -32,6 +32,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 $("#yr").textContent = new Date().getFullYear();
 $("#waLink").href = "https://wa.me/" + CONFIG.whatsapp;
 $("#pTeam").textContent = RD(CONFIG.team.price);
+$("#lTeam").textContent = RD(CONFIG.team.price);
+$("#lPlayer").textContent = RD(Math.min(...CONFIG.packages.map(p => p.price)));
 
 /* Header sólido al hacer scroll */
 const hdr = $("#top");
@@ -46,6 +48,7 @@ $(".pks").innerHTML = CONFIG.packages.map(p => `
   <p class="eyebrow">${p.name}</p>
   <p class="n">${p.photos}<small>fotos</small></p>
   <p class="price">${RD(p.price)}</p>
+  <p class="excl">Precio exclusivo Liga del Este</p>
   <ul class="ck-list">${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
   <button class="btn ${p.rec ? "p" : ""}" data-book="player" data-pkg="${p.id}">Reservar ${p.name}</button>
 </article>`).join("");

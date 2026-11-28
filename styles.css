@@ -193,3 +193,8 @@ dialog{color:var(--tx)}
 .sum div{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;font-size:.9rem;border-bottom:1px solid var(--line)}
 .sum div:last-child{border:0}.sum span{color:var(--mut)}.sum b{text-align:right}
 .st{color:var(--ac)}
+
+/* precio exclusivo liga */
+.excl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.excl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.liga-list .lp{color:var(--ac)}
