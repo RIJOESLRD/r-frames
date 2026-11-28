@@ -27,6 +27,7 @@
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#liga">Liga del Este</a>
+      <a href="#jornada">Fotos de la jornada</a>
       <a href="#galeria">Galería</a>
       <a href="#faq">Preguntas</a>
       <button class="btn p sm" data-book>Reservar</button>
@@ -37,7 +38,7 @@
 <nav class="bottom" aria-label="Navegación móvil">
   <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
   <a href="#servicios"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Servicios</a>
-  <a href="#galeria"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>Galería</a>
+  <a href="#jornada" data-photos><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>Fotos</a>
   <a href="#reservar" data-book class="hl"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservar</a>
 </nav>
 
@@ -52,7 +53,7 @@
     <p class="sub">Un equipo de fotógrafos deportivos en la cancha para capturar la pasión, el esfuerzo y los momentos que merecen quedarse para siempre.</p>
     <div class="cta">
       <button class="btn p" data-book>Reservar cobertura</button>
-      <a class="btn" href="#servicios">Ver servicios</a>
+      <button class="btn" data-photos>Ver fotos de la jornada</button>
     </div>
   </div>
 </section>
@@ -68,6 +69,18 @@
   <div class="stat rv"><b>HD</b><span>entrega digital en alta resolución</span></div>
   <div class="stat rv"><b>1:1</b><span>un fotógrafo asignado a cada partido</span></div>
   <div class="stat rv"><b>100%</b><span>fútbol base real, en la cancha</span></div>
+</div></section>
+
+<!-- FOTOS DE LA JORNADA -->
+<section id="jornada" class="jornada"><div class="wrap">
+  <div class="jor-in rv">
+    <div>
+      <p class="eyebrow">Fotos de la jornada</p>
+      <h2>Mira las fotos de la última jornada.</h2>
+      <p class="sub"><b id="jorDet"></b> Déjanos tus datos y te damos acceso a la galería completa en Google Drive.</p>
+    </div>
+    <button class="btn p" data-photos>Ver fotos de la jornada</button>
+  </div>
 </div></section>
 
 <!-- SERVICIOS -->
@@ -169,6 +182,7 @@
 </div></footer>
 
 <dialog class="lb" aria-label="Vista ampliada"><button class="x" aria-label="Cerrar">×</button><button class="nv pv" aria-label="Anterior">‹</button><button class="nv nx" aria-label="Siguiente">›</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<dialog class="m" id="ph" aria-labelledby="phT"><div class="mh"><h3 id="phT">Fotos de la jornada</h3><button aria-label="Cerrar" id="phX">×</button></div><div class="mb" id="phB"></div></dialog>
 <dialog class="m" id="bk" aria-labelledby="bkT"><div class="mh"><h3 id="bkT">Reservar</h3><button aria-label="Cerrar" id="bkX">×</button></div><div class="mb" id="bkB"></div></dialog>
 
 <script src="app.js"></script>

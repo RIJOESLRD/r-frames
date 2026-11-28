@@ -198,3 +198,10 @@ dialog{color:var(--tx)}
 .excl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
 .excl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac)}
 .liga-list .lp{color:var(--ac)}
+
+/* fotos de la jornada */
+.jornada{padding-block:56px}
+.jor-in{display:grid;gap:24px;align-items:center;border:1px solid rgba(198,255,46,.35);border-radius:28px;padding:clamp(28px,5vw,48px);background:linear-gradient(120deg,rgba(198,255,46,.12),rgba(198,255,46,0) 60%),var(--card)}
+.jor-in .sub b{color:var(--tx)}
+@media(min-width:900px){.jor-in{grid-template-columns:1fr auto}}
+.er-g{display:none;color:var(--err);font-size:.8rem;margin-top:-4px}

@@ -11,6 +11,12 @@ const CONFIG = {
   deliveryTime: "[plazo de entrega por definir]",       // PERSONALIZAR
   advance: "[anticipación mínima por definir]",         // PERSONALIZAR
   refundPolicy: "[política de devolución por definir]", // PERSONALIZAR
+  // FOTOS DE LA JORNADA: cambia "detalle" cada semana. driveUrl es siempre la misma carpeta.
+  jornada: {
+    detalle: "Liga del Este · Jornada más reciente.",   // ej.: "Liga del Este · Jornada 9 · 29 de noviembre."
+    driveUrl: "",   // enlace de la carpeta de Google Drive (compartida: "Cualquier persona con el enlace")
+    sheetUrl: ""    // URL de la aplicación web de Apps Script que guarda los contactos (ver FOTOS-JORNADA.md)
+  },
   photos: [
     { cat: "Equipos", t: "Equipo antes del encuentro", src: "img/g1.jpg" },
     { cat: "Acción", t: "Disputa del balón", src: "img/g3.jpg" },
@@ -185,6 +191,50 @@ function step3() {
   $("#b1").onclick = step2;
 }
 function fmtWa() { const n = CONFIG.whatsapp.replace(/\D/g, "").slice(-10); return `${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6)}` }
+
+/* Fotos de la jornada: pide datos y luego muestra el enlace a Drive */
+const ph = $("#ph"), phB = $("#phB");
+$("#jorDet").textContent = CONFIG.jornada.detalle;
+const LEAD_KEY = "rf_lead";
+const getLead = () => { try { return JSON.parse(localStorage.getItem(LEAD_KEY)) } catch (e) { return null } };
+function phUnlocked(nombre) {
+  const url = CONFIG.jornada.driveUrl;
+  phB.innerHTML = `<p class="sub" style="margin:0 0 18px">${nombre ? "¡Gracias, " + esc(nombre.split(" ")[0]) + "! " : ""}${url ? "Ya puedes ver todas las fotos de la jornada." : "Las fotos de esta jornada se publican muy pronto. Vuelve en unas horas."}</p>
+${url ? `<a class="btn p" style="width:100%" href="${esc(url)}" target="_blank" rel="noopener">Abrir fotos en Google Drive</a>` : ""}
+<p class="note">¿Quieres fotos personalizadas de tu jugador? <a href="#paquetes" id="phPk">Mira los paquetes My Player</a>.</p>`;
+  const pk = $("#phPk", phB); if (pk) pk.onclick = () => ph.close();
+}
+function phForm() {
+  const fs = [T("nombre", "Nombre completo"), T("correo", "Correo electrónico", { type: "email", ph: "nombre@correo.com" }), T("wa", "WhatsApp", { type: "tel", ph: "809 000 0000", tel: 1 }), T("equipo", "Equipo o academia")];
+  S = { d: {} };
+  phB.innerHTML = `<p class="sub" style="margin:0 0 18px">${esc(CONFIG.jornada.detalle)} Completa tus datos para ver la galería.</p>` + fs.map(field).join("") +
+    `<label class="ck"><input type="checkbox" id="c_ph"><span>Acepto que R-Frames guarde estos datos y me contacte sobre fotos y servicios. *</span></label><p id="e_ph" class="er-g">Debes marcar la casilla.</p>
+<div class="row"><button class="btn p" id="phGo">Ver fotos</button></div>`;
+  $("#phGo").onclick = async e => {
+    let ok = true; const d = {};
+    fs.forEach(f => {
+      const el = $("#f_" + f.id, phB), v = el.value.trim(); d[f.id] = v;
+      let bad = !v;
+      if (f.tel && v) { const n = v.replace(/\D/g, ""); bad = n.length < 8 || n.length > 15 }
+      if (f.type === "email" && v) bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      el.closest(".f").classList.toggle("bad", bad); if (bad) ok = false;
+    });
+    const ck = $("#c_ph").checked; $("#e_ph").style.display = ck ? "none" : "block";
+    if (!ok || !ck) { ($(".f.bad input", phB) || $("#c_ph")).focus(); return }
+    const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Enviando…";
+    if (CONFIG.jornada.sheetUrl) {
+      try {
+        await fetch(CONFIG.jornada.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ ...d, jornada: CONFIG.jornada.detalle, pagina: location.href }) });
+      } catch (err) { /* si falla el registro, igual mostramos las fotos */ }
+    }
+    try { localStorage.setItem(LEAD_KEY, JSON.stringify({ nombre: d.nombre, t: Date.now() })) } catch (err) { }
+    phUnlocked(d.nombre);
+  };
+}
+function openPhotos() { const l = getLead(); l ? phUnlocked(l.nombre) : phForm(); if (!ph.open) ph.showModal() }
+$$("[data-photos]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openPhotos() }));
+$("#phX").onclick = () => ph.close();
+ph.addEventListener("click", e => { if (e.target === ph) ph.close() });
 
 /* Animación de aparición */
 document.documentElement.classList.add("js");
