@@ -14,7 +14,7 @@ const CONFIG = {
   // FOTOS DE LA JORNADA: cambia "detalle" cada semana. driveUrl es siempre la misma carpeta.
   jornada: {
     detalle: "Liga del Este · Jornada más reciente.",   // ej.: "Liga del Este · Jornada 9 · 29 de noviembre."
-    driveUrl: "https://drive.google.com/drive/folders/1-G-3bAWdInUiamj1v00GcUIC0HhHJvV6?usp=drive_link",   // enlace de la carpeta de Google Drive (compartida: "Cualquier persona con el enlace")
+    driveUrl: "https://drive.google.com/drive/folders/1YBGg7PbnTM2XTMwWw4z9ChZ2kalPg4ES",   // enlace de la carpeta de Google Drive (compartida: "Cualquier persona con el enlace")
     sheetUrl: "https://script.google.com/macros/s/AKfycby19p2Fne74ARNN4QfCixjnc-dGVungUCNwwt-hWMGERHez1sn2Ov7SV-RStjkQh_mgDA/exec"    // URL de la aplicación web de Apps Script que guarda los contactos (ver FOTOS-JORNADA.md)
   },
   photos: [
