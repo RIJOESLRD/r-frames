@@ -1,242 +1,806 @@
-/* ============ CONFIGURACIÓN CENTRAL (cambia aquí precios, número y fotos) ============ */
-const CONFIG = {
-  brand: "R-Frames",
-  whatsapp: "18094616157",              // código de país + número, solo dígitos
-  team: { name: "Team Matchday", price: 3000 },
-  packages: [
-    { id: "starter", name: "Starter", photos: 3, price: 350, items: ["3 fotografías editadas.", "Seguimiento fotográfico personalizado.", "Entrega digital."] },
-    { id: "pro", name: "Pro", photos: 6, price: 600, rec: true, items: ["6 fotografías editadas.", "Mayor selección de jugadas y emociones.", "Entrega digital en alta resolución."] },
-    { id: "elite", name: "Elite", photos: 10, price: 900, items: ["10 fotografías editadas.", "Selección ampliada de momentos destacados.", "Edición profesional en alta resolución."] }
-  ],
-  deliveryTime: "[plazo de entrega por definir]",       // PERSONALIZAR
-  advance: "[anticipación mínima por definir]",         // PERSONALIZAR
-  refundPolicy: "[política de devolución por definir]", // PERSONALIZAR
-  // FOTOS DE LA JORNADA: cambia "detalle" cada semana. driveUrl es siempre la misma carpeta.
-  jornada: {
-    detalle: "Liga del Este · Jornada más reciente.",   // ej.: "Liga del Este · Jornada 9 · 29 de noviembre."
-    driveUrl: "https://drive.google.com/drive/folders/1YBGg7PbnTM2XTMwWw4z9ChZ2kalPg4ES",   // enlace de la carpeta de Google Drive (compartida: "Cualquier persona con el enlace")
-    sheetUrl: "https://script.google.com/macros/s/AKfycbxGYJyGw8l7QDbA_hJmnqSIeoh2ufgO6GbldeVrAECSTw0dMsvSJjCt686BVU83lm-v6A/exec"    // URL de la aplicación web de Apps Script que guarda los contactos (ver FOTOS-JORNADA.md)
-  },
-  photos: [
-    { cat: "Equipos", t: "Equipo antes del encuentro", src: "img/g1.jpg" },
-    { cat: "Acción", t: "Disputa del balón", src: "img/g3.jpg" },
-    { cat: "Celebraciones", t: "Alegría en la cancha", src: "img/g2.jpg" },
-    { cat: "Jugadores", t: "Retrato en pleno golpeo", src: "img/g4.jpg" },
-    { cat: "Acción", t: "Remate en acción", src: "img/g6.jpg" },
-    { cat: "Jugadores", t: "Intensidad en carrera", src: "img/g5.jpg" },
-    { cat: "Acción", t: "El balón, protagonista", src: "img/g7.jpg" },
-    { cat: "Celebraciones", t: "Celebración de gol", src: "img/g8.jpg" },
-    { cat: "Equipos", t: "Entrenador dando instrucciones", src: "img/g9.jpg" }
-  ]
-};
-/* =================================================================================== */
+(() => {
+  "use strict";
 
-const RD = n => "RD$" + n.toLocaleString("en-US");
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-$("#yr").textContent = new Date().getFullYear();
-$("#waLink").href = "https://wa.me/" + CONFIG.whatsapp;
-$("#pTeam").textContent = RD(CONFIG.team.price);
-$("#lTeam").textContent = RD(CONFIG.team.price);
-$("#lPlayer").textContent = RD(Math.min(...CONFIG.packages.map(p => p.price)));
-
-/* Header sólido al hacer scroll */
-const hdr = $("#top");
-const onScroll = () => hdr.classList.toggle("solid", scrollY > 40);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-/* Paquetes */
-let selPkg = "pro";
-$(".pks").innerHTML = CONFIG.packages.map(p => `
-<article class="card pk rv${p.rec ? " rec" : ""}" role="radio" tabindex="0" aria-checked="false" data-id="${p.id}">
-  ${p.rec ? '<span class="tag">Más elegido</span>' : ""}
-  <p class="eyebrow">${p.name}</p>
-  <p class="n">${p.photos}<small>fotos</small></p>
-  <p class="price">${RD(p.price)}</p>
-  <p class="excl">Precio exclusivo Liga del Este</p>
-  <ul class="ck-list">${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
-  <button class="btn ${p.rec ? "p" : ""}" data-book="player" data-pkg="${p.id}">Reservar ${p.name}</button>
-</article>`).join("");
-function markPkg() { $$(".pk").forEach(c => { const s = c.dataset.id === selPkg; c.classList.toggle("sel", s); c.setAttribute("aria-checked", s) }) }
-$$(".pk").forEach(c => {
-  const pick = () => { selPkg = c.dataset.id; markPkg() };
-  c.addEventListener("click", pick);
-  c.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && e.target === c) { e.preventDefault(); pick() } });
-});
-markPkg();
-
-/* Galería */
-const cats = ["Todos", ...new Set(CONFIG.photos.map(p => p.cat))];
-let cf = "Todos", li = 0, list = [];
-$(".filters").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cf}">${c}</button>`).join("");
-$$(".chip").forEach(b => b.addEventListener("click", () => { cf = b.textContent; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderG() }));
-function renderG() {
-  list = CONFIG.photos.filter(p => cf === "Todos" || p.cat === cf);
-  $(".gal").innerHTML = list.map((p, k) => `<button data-k="${k}" data-t="${esc(p.t)}" aria-label="Ampliar: ${esc(p.t)}"><img loading="lazy" decoding="async" src="${p.src}" alt="${esc(p.t)}"></button>`).join("");
-  $$(".gal button").forEach(b => b.addEventListener("click", () => openLb(+b.dataset.k)));
-}
-renderG();
-
-const lb = $(".lb");
-function showLb() { const p = list[li]; $("img", lb).src = p.src; $("img", lb).alt = p.t; $("figcaption", lb).textContent = p.t + " · " + (li + 1) + "/" + list.length }
-function openLb(k) { li = k; showLb(); lb.showModal() }
-const mv = d => { li = (li + d + list.length) % list.length; showLb() };
-$(".pv", lb).onclick = () => mv(-1); $(".nx", lb).onclick = () => mv(1); $(".x", lb).onclick = () => lb.close();
-lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") mv(-1); if (e.key === "ArrowRight") mv(1) });
-lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") lb.close() });
-
-/* FAQ */
-const faq = [
-  ["¿Cómo reservo una cobertura?", "Pulsa “Reservar”, elige equipo o jugador, completa los datos del partido y envía la solicitud por WhatsApp. La reserva queda pendiente hasta que la confirmemos contigo."],
-  ["¿Quién toma las fotos?", "R-Frames es un equipo de fotógrafos deportivos. Al confirmar tu reserva asignamos a uno de nuestros fotógrafos a tu partido, y todos trabajan con el mismo estándar de calidad y edición."],
-  ["¿Trabajan solo con la Liga del Este?", "Nuestro enfoque es la Liga del Este y sus tarifas especiales aplican a academias participantes. Para otros torneos o eventos, solicita una propuesta."],
-  ["¿Con cuánto tiempo de anticipación debo reservar?", CONFIG.advance + ". Mientras antes reserves, más fácil es asignar fotógrafo para tu partido."],
-  ["¿Cuándo recibo las fotografías?", "Entrega digital en " + CONFIG.deliveryTime + "."],
-  ["¿Puedo contratar fotos solo para mi hijo o hija?", "Sí. My Player Experience es una cobertura personalizada para un jugador, en paquetes Starter, Pro y Elite."],
-  ["¿Y si el jugador no tiene suficientes fotos aprovechables?", "La cantidad depende de la participación del jugador y de las condiciones del partido. El alcance se confirma antes del encuentro. Política aplicable: " + CONFIG.refundPolicy + "."],
-  ["¿Cómo se autoriza la fotografía de menores?", "En la reserva, el padre, madre o representante autoriza expresamente la fotografía y elige si autoriza o no la publicación. Contratar el servicio no implica autorizar su publicación."]
-];
-$(".faq").innerHTML = faq.map(([q, a]) => `<details><summary>${q}</summary><p>${esc(a)}</p></details>`).join("");
-
-/* Reserva (3 pasos → WhatsApp) */
-const dlg = $("#bk"), body = $("#bkB");
-const T = (id, l, x = {}) => ({ id, l, type: "text", req: true, ...x });
-const WA = T("wa", "WhatsApp", { type: "tel", ph: "809 000 0000", tel: 1 });
-const F = {
-  team: [T("academia", "Academia"), T("categoria", "Categoría"), T("resp", "Nombre del responsable"), WA, T("fecha", "Fecha del partido", { type: "date" }), T("hora", "Hora", { type: "time", req: false }), T("lugar", "Cancha / lugar"), T("rival", "Rival (si aplica)", { req: false }), T("obs", "Observaciones", { req: false, type: "textarea" })],
-  player: [T("rep", "Nombre del padre, madre o representante"), T("jug", "Nombre del jugador"), T("academia", "Academia"), T("categoria", "Categoría"), T("num", "Número de camiseta", { type: "number" }), T("fecha", "Fecha del partido", { type: "date" }), T("hora", "Hora", { type: "time", req: false }), T("lugar", "Cancha / lugar"), WA],
-  proposal: [T("org", "Academia, club u organizador"), T("resp", "Nombre del contacto"), WA, T("alcance", "Alcance", { type: "select", opts: ["Jornada completa", "Varias categorías", "Torneo", "Temporada", "Otro"] }), T("obs", "Detalles (fechas, sede, categorías)", { type: "textarea" })]
-};
-let S = {};
-const dots = n => `<div class="dots" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`;
-const pkgObj = () => CONFIG.packages.find(p => p.id === S.pkg);
-
-function openBook(kind, pkg) { S = { kind: kind || null, pkg: pkg || selPkg, d: {} }; if (!dlg.open) dlg.showModal(); kind ? step2() : step1() }
-$$("[data-book]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openBook(b.dataset.book, b.dataset.pkg) }));
-$("#bkX").onclick = () => dlg.close();
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close() });
-
-function step1() {
-  $("#bkT").textContent = "¿Qué necesitas?";
-  body.innerHTML = dots(1) +
-    `<button class="opt" data-k="team">Cobertura para mi equipo<small>Team Matchday · desde ${RD(CONFIG.team.price)}</small></button>` +
-    `<button class="opt" data-k="player">Fotos de un jugador<small>My Player Experience · desde ${RD(CONFIG.packages[0].price)}</small></button>` +
-    `<button class="opt" data-k="proposal">Propuesta para academia u organizador<small>Jornadas, torneos o temporada</small></button>`;
-  $$(".opt", body).forEach(b => b.onclick = () => { S.kind = b.dataset.k; step2() });
-}
-
-function field(f) {
-  const v = esc(S.d[f.id] || "");
-  const inp = f.type === "textarea" ? `<textarea id="f_${f.id}">${v}</textarea>`
-    : f.type === "select" ? `<select id="f_${f.id}">${f.opts.map(o => `<option ${S.d[f.id] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`
-    : `<input id="f_${f.id}" type="${f.type}" value="${v}" ${f.ph ? `placeholder="${f.ph}"` : ""} ${f.type === "tel" ? 'inputmode="tel" autocomplete="tel"' : ""} ${f.type === "date" ? `min="${new Date().toISOString().slice(0, 10)}"` : ""}>`;
-  return `<div class="f"><label for="f_${f.id}">${f.l}${f.req ? " *" : ""}</label>${inp}<p class="er">${f.tel ? "Ingresa un número válido (8 a 15 dígitos)." : "Este campo es obligatorio."}</p></div>`;
-}
-
-function step2() {
-  const k = S.kind;
-  $("#bkT").textContent = k === "team" ? "Cobertura de equipo" : k === "player" ? "Reserva de jugador" : "Solicitar propuesta";
-  let h = dots(2);
-  if (k === "player") h += `<div class="f"><label for="f_pkg">Paquete</label><select id="f_pkg">${CONFIG.packages.map(p => `<option value="${p.id}" ${p.id === S.pkg ? "selected" : ""}>${p.name} — ${p.photos} fotos — ${RD(p.price)}</option>`).join("")}</select></div>`;
-  h += F[k].map(field).join("");
-  if (k === "player") h += `<div class="f"><label for="f_pub">Publicación de imágenes</label><select id="f_pub"><option value="no">NO autorizo publicación (solo entrega privada)</option><option value="si">SÍ autorizo publicar en redes y portafolio</option></select></div><label class="ck"><input type="checkbox" id="c_guard"><span>Soy el padre, madre o representante legal del menor y autorizo que sea fotografiado durante el partido. *</span></label>`;
-  if (k === "team") h += `<div class="f"><label for="f_pub">Publicación de imágenes</label><select id="f_pub"><option value="no">NO se autoriza publicación</option><option value="si">Autorizo publicación (cuento con el consentimiento de los representantes)</option></select></div><label class="ck"><input type="checkbox" id="c_guard"><span>Declaro contar con la autorización de los representantes para fotografiar a los menores del equipo. *</span></label>`;
-  h += `<label class="ck"><input type="checkbox" id="c_terms"><span>Acepto las condiciones de reserva y el uso de estos datos para gestionar la solicitud. *</span></label><p id="e_chk">Debes marcar las casillas obligatorias.</p><div class="row"><button class="btn" id="bk1">Atrás</button><button class="btn p" id="bk2">Continuar</button></div>`;
-  body.innerHTML = h;
-  $("#bk1").onclick = step1;
-  $("#bk2").onclick = () => {
-    let ok = true; const d = {};
-    F[k].forEach(f => {
-      const el = $("#f_" + f.id), v = el.value.trim(); d[f.id] = v;
-      let bad = f.req && !v;
-      if (f.tel && v) { const n = v.replace(/\D/g, ""); bad = n.length < 8 || n.length > 15 }
-      el.closest(".f").classList.toggle("bad", bad); if (bad) ok = false;
-    });
-    const cg = $("#c_guard"), chkOk = $("#c_terms").checked && (!cg || cg.checked);
-    $("#e_chk").style.display = chkOk ? "none" : "block";
-    if (!ok || !chkOk) { ($(".f.bad input,.f.bad select,.f.bad textarea", body) || $("#c_terms")).focus(); return }
-    if (k === "player") S.pkg = $("#f_pkg").value;
-    if ($("#f_pub")) d.pub = $("#f_pub").value;
-    S.d = d; step3();
+  const CONFIG = {
+    whatsapp: "18094616157",
+    whatsappDisplay: "809-461-6157",
+    jornada: {
+      detalle: "Liga del Este · Jornada más reciente",
+      sheetUrl: "https://script.google.com/macros/s/AKfycbxGYJyGw8l7QDbA_hJmnqSIeoh2ufgO6GbldeVrAECSTw0dMsvSJjCt686BVU83lm-v6A/exec",
+      driveUrl: "https://drive.google.com/drive/folders/1YBGg7PbnTM2XTMwWw4z9ChZ2kalPg4ES",
+    },
+    packages: {
+      Starter: { name: "Starter", fotos: "3 fotos", price: "RD$350" },
+      Pro: { name: "Pro", fotos: "6 fotos", price: "RD$600" },
+      Elite: { name: "Elite", fotos: "10 fotos", price: "RD$900" },
+    },
+    photos: [
+      { src: "img/g1.jpg", cat: "equipos", label: "Equipos", cap: "Equipo antes del encuentro" },
+      { src: "img/g3.jpg", cat: "accion", label: "Acción", cap: "Disputa del balón" },
+      { src: "img/g2.jpg", cat: "celebraciones", label: "Celebraciones", cap: "Alegría en la cancha" },
+      { src: "img/g4.jpg", cat: "jugadores", label: "Jugadores", cap: "Retrato en pleno golpeo" },
+      { src: "img/g6.jpg", cat: "accion", label: "Acción", cap: "Remate en acción" },
+      { src: "img/g5.jpg", cat: "accion", label: "Acción", cap: "Intensidad en carrera" },
+      { src: "img/g7.jpg", cat: "jugadores", label: "Jugadores", cap: "El balón, protagonista" },
+      { src: "img/g8.jpg", cat: "celebraciones", label: "Celebraciones", cap: "Celebración de gol" },
+      { src: "img/g9.jpg", cat: "equipos", label: "Equipos", cap: "Entrenador dando instrucciones" },
+    ],
   };
-}
 
-function lines() {
-  const d = S.d, k = S.kind, L = [];
-  const when = d.fecha + (d.hora ? " · " + d.hora : "");
-  if (k === "team") {
-    L.push(["Servicio", CONFIG.team.name], ["Academia", d.academia], ["Categoría", d.categoria], ["Responsable", d.resp], ["WhatsApp", d.wa], ["Fecha", when], ["Lugar", d.lugar]);
-    if (d.rival) L.push(["Rival", d.rival]); if (d.obs) L.push(["Observaciones", d.obs]);
-    L.push(["Publicación", d.pub === "si" ? "Autorizada" : "No autorizada"], ["Precio", "Desde " + RD(CONFIG.team.price) + " (tarifa Liga del Este)"]);
-  } else if (k === "player") {
-    const p = pkgObj();
-    L.push(["Servicio", "My Player Experience"], ["Paquete", `${p.name} (${p.photos} fotos)`], ["Jugador", `${d.jug} (#${d.num})`], ["Representante", d.rep], ["WhatsApp", d.wa], ["Academia", d.academia], ["Categoría", d.categoria], ["Fecha", when], ["Lugar", d.lugar], ["Publicación", d.pub === "si" ? "Autorizada" : "No autorizada"], ["Precio", RD(p.price) + " (tarifa Liga del Este)"]);
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  const esc = (str) =>
+    String(str ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[m]));
+
+  const cleanDigits = (str) => String(str || "").replace(/\D/g, "");
+
+  /* -------------------------------------------------------------
+     Header scroll + Scroll reveal + Active section highlight
+  ------------------------------------------------------------- */
+  const topbar = $("#topbar");
+  const onScroll = () => {
+    topbar?.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const reveals = $$(".reveal");
+  if ("IntersectionObserver" in window && reveals.length) {
+    const revObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    reveals.forEach((el) => revObs.observe(el));
   } else {
-    L.push(["Servicio", "Propuesta personalizada"], ["Organización", d.org], ["Contacto", d.resp], ["WhatsApp", d.wa], ["Alcance", d.alcance], ["Detalles", d.obs], ["Precio", "A cotizar"]);
+    reveals.forEach((el) => el.classList.add("is-in"));
   }
-  return L;
-}
 
-function step3() {
-  $("#bkT").textContent = S.kind === "proposal" ? "Resumen de solicitud" : "Resumen de reserva";
-  const L = lines();
-  const title = S.kind === "proposal" ? "Solicitud de propuesta" : "Nueva reserva";
-  const msg = `*${CONFIG.brand} — ${title}*\n\n` + L.map(([a, b]) => `*${a}:* ${b}`).join("\n") + "\n\nEstado: pendiente de confirmación.";
-  const href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
-  body.innerHTML = dots(3) + `<div class="sum">${L.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}<div><span>Estado</span><b class="st">Pendiente de confirmación</b></div></div>
-<p class="note" style="margin:0 0 6px">Aún no es una reserva confirmada: te confirmamos fecha y fotógrafo asignado por WhatsApp. No se realiza ningún pago en línea.</p>
-<p class="note" style="margin:0 0 6px">Si WhatsApp no se abre, escríbenos al <b style="user-select:all">${fmtWa()}</b>.</p>
-<div class="row"><button class="btn" id="b1">Editar</button><a class="btn p" id="b2" href="${esc(href)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>`;
-  $("#b1").onclick = step2;
-}
-function fmtWa() { const n = CONFIG.whatsapp.replace(/\D/g, "").slice(-10); return `${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6)}` }
-
-/* Fotos de la jornada: pide datos y luego muestra el enlace a Drive */
-const ph = $("#ph"), phB = $("#phB");
-$("#jorDet").textContent = CONFIG.jornada.detalle;
-const LEAD_KEY = "rf_lead";
-const getLead = () => { try { return JSON.parse(localStorage.getItem(LEAD_KEY)) } catch (e) { return null } };
-function phUnlocked(nombre) {
-  const url = CONFIG.jornada.driveUrl;
-  phB.innerHTML = `<p class="sub" style="margin:0 0 18px">${nombre ? "¡Gracias, " + esc(nombre.split(" ")[0]) + "! " : ""}${url ? "Ya puedes ver todas las fotos de la jornada." : "Las fotos de esta jornada se publican muy pronto. Vuelve en unas horas."}</p>
-${url ? `<a class="btn p" style="width:100%" href="${esc(url)}" target="_blank" rel="noopener">Abrir fotos en Google Drive</a>` : ""}
-<p class="note">¿Quieres fotos personalizadas de tu jugador? <a href="#paquetes" id="phPk">Mira los paquetes My Player</a>.</p>`;
-  const pk = $("#phPk", phB); if (pk) pk.onclick = () => ph.close();
-}
-function phForm() {
-  const fs = [T("nombre", "Nombre completo"), T("correo", "Correo electrónico", { type: "email", ph: "nombre@correo.com" }), T("wa", "WhatsApp", { type: "tel", ph: "809 000 0000", tel: 1 }), T("equipo", "Equipo o academia")];
-  S = { d: {} };
-  phB.innerHTML = `<p class="sub" style="margin:0 0 18px">${esc(CONFIG.jornada.detalle)} Completa tus datos para ver la galería.</p>` + fs.map(field).join("") +
-    `<label class="ck"><input type="checkbox" id="c_ph"><span>Acepto que R-Frames guarde estos datos y me contacte sobre fotos y servicios. *</span></label><p id="e_ph" class="er-g">Debes marcar la casilla.</p>
-<div class="row"><button class="btn p" id="phGo">Ver fotos</button></div>`;
-  $("#phGo").onclick = async e => {
-    let ok = true; const d = {};
-    fs.forEach(f => {
-      const el = $("#f_" + f.id, phB), v = el.value.trim(); d[f.id] = v;
-      let bad = !v;
-      if (f.tel && v) { const n = v.replace(/\D/g, ""); bad = n.length < 8 || n.length > 15 }
-      if (f.type === "email" && v) bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      el.closest(".f").classList.toggle("bad", bad); if (bad) ok = false;
+  const navLinks = $$(".nav-links a");
+  const mobLinks = $$(".mob-nav a[data-sec]");
+  const trackedIds = ["inicio", "jornada", "servicios", "paquetes", "liga", "galeria", "faq"];
+  if ("IntersectionObserver" in window) {
+    const secObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`));
+          if (id === "inicio" || id === "servicios") {
+            mobLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.sec === id));
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px" }
+    );
+    trackedIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) secObs.observe(el);
     });
-    const ck = $("#c_ph").checked; $("#e_ph").style.display = ck ? "none" : "block";
-    if (!ok || !ck) { ($(".f.bad input", phB) || $("#c_ph")).focus(); return }
-    const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Enviando…";
-    if (CONFIG.jornada.sheetUrl) {
-      try {
-        await fetch(CONFIG.jornada.sheetUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ ...d, jornada: CONFIG.jornada.detalle, pagina: location.href }) });
-      } catch (err) { /* si falla el registro, igual mostramos las fotos */ }
-    }
-    try { localStorage.setItem(LEAD_KEY, JSON.stringify({ nombre: d.nombre, t: Date.now() })) } catch (err) { }
-    phUnlocked(d.nombre);
-  };
-}
-function openPhotos() { const l = getLead(); l ? phUnlocked(l.nombre) : phForm(); if (!ph.open) ph.showModal() }
-$$("[data-photos]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openPhotos() }));
-$("#phX").onclick = () => ph.close();
-ph.addEventListener("click", e => { if (e.target === ph) ph.close() });
+  }
 
-/* Animación de aparición */
-document.documentElement.classList.add("js");
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .12 });
-$$(".rv").forEach(el => io.observe(el));
+  /* -------------------------------------------------------------
+     Player Package Radiogroup
+  ------------------------------------------------------------- */
+  const pkgCards = $$(".pkg-card");
+  let selectedPkg = "Pro";
+
+  const selectPackage = (pkgName) => {
+    if (!CONFIG.packages[pkgName]) return;
+    selectedPkg = pkgName;
+    pkgCards.forEach((card) => {
+      const match = card.dataset.pkg === pkgName;
+      card.classList.toggle("is-selected", match);
+      card.setAttribute("aria-checked", match ? "true" : "false");
+    });
+  };
+
+  pkgCards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      selectPackage(card.dataset.pkg);
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectPackage(card.dataset.pkg);
+      }
+    });
+  });
+
+  /* -------------------------------------------------------------
+     Gallery Filtering + Lightbox
+  ------------------------------------------------------------- */
+  const galleryGrid = $("#galleryGrid");
+  const filterChips = $$(".filter-chip");
+  const lb = $("#lb");
+  const lbImg = $("#lbImg");
+  const lbCat = $("#lbCat");
+  const lbCap = $("#lbCap");
+  const lbIdx = $("#lbIdx");
+
+  let activeFilter = "all";
+  let visiblePhotos = [...CONFIG.photos];
+  let lbCursor = 0;
+
+  const renderGallery = (filter = "all") => {
+    activeFilter = filter;
+    visiblePhotos = filter === "all"
+      ? [...CONFIG.photos]
+      : CONFIG.photos.filter((p) => p.cat === filter);
+
+    galleryGrid.innerHTML = visiblePhotos
+      .map(
+        (photo, idx) => `
+      <button class="gal-item" type="button" data-lb-idx="${idx}" aria-label="Ampliar: ${esc(photo.cap)}">
+        <img src="${esc(photo.src)}" alt="${esc(photo.cap)}" loading="lazy">
+        <div class="gal-overlay">
+          <span class="gal-cat">${esc(photo.label)}</span>
+          <div class="gal-cap-row">
+            <span class="gal-cap">${esc(photo.cap)}</span>
+            <span class="gal-zoom" aria-hidden="true">+</span>
+          </div>
+        </div>
+      </button>`
+      )
+      .join("");
+  };
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      filterChips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderGallery(chip.dataset.filter || "all");
+    });
+  });
+
+  const showLightboxAt = (index) => {
+    if (!visiblePhotos.length) return;
+    lbCursor = (index + visiblePhotos.length) % visiblePhotos.length;
+    const item = visiblePhotos[lbCursor];
+    lbImg.src = item.src;
+    lbImg.alt = item.cap;
+    lbCat.textContent = item.label;
+    lbCap.textContent = item.cap;
+    lbIdx.textContent = `${lbCursor + 1} / ${visiblePhotos.length}`;
+  };
+
+  galleryGrid?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-lb-idx]");
+    if (!btn) return;
+    showLightboxAt(Number(btn.dataset.lbIdx));
+    lb?.showModal();
+  });
+
+  $("#lbClose")?.addEventListener("click", () => lb?.close());
+  $("#lbPrev")?.addEventListener("click", () => showLightboxAt(lbCursor - 1));
+  $("#lbNext")?.addEventListener("click", () => showLightboxAt(lbCursor + 1));
+
+  lb?.addEventListener("click", (e) => {
+    if (e.target === lb || e.target.classList.contains("lb-inner")) lb.close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lb?.open) return;
+    if (e.key === "ArrowLeft") showLightboxAt(lbCursor - 1);
+    if (e.key === "ArrowRight") showLightboxAt(lbCursor + 1);
+  });
+
+  // Basic touch swipe for lightbox
+  let touchStartX = 0;
+  lb?.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0]?.clientX || 0;
+  }, { passive: true });
+  lb?.addEventListener("touchend", (e) => {
+    const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+    if (Math.abs(dx) > 45) showLightboxAt(lbCursor + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  renderGallery("all");
+
+  /* -------------------------------------------------------------
+     Shared Dialog Helpers
+  ------------------------------------------------------------- */
+  $$("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.close)?.close();
+    });
+  });
+
+  $$("dialog.modal").forEach((dlg) => {
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
+  /* -------------------------------------------------------------
+     Matchday Photos Modal (#ph)
+  ------------------------------------------------------------- */
+  const phDlg = $("#ph");
+  const phBody = $("#phBody");
+  const LEAD_KEY = "rf_lead";
+
+  const renderPhUnlocked = (name) => {
+    phBody.innerHTML = `
+      <div class="unlocked-card">
+        <span class="badge-live" style="justify-self:center">ACCESO HABILITADO</span>
+        <p>¡Gracias${name ? `, <strong style="color:#f4f6f3">${esc(name)}</strong>` : ""}! Ya puedes abrir la carpeta de Google Drive con las fotografías de la jornada más reciente.</p>
+        <a class="btn btn-primary btn-block" href="${esc(CONFIG.jornada.driveUrl)}" target="_blank" rel="noopener">
+          <span>Abrir fotos en Google Drive</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+          </svg>
+        </a>
+        <button class="reset-link" type="button" id="phReset">Ingresar con otros datos</button>
+      </div>
+    `;
+    $("#phReset", phBody)?.addEventListener("click", () => {
+      try { localStorage.removeItem(LEAD_KEY); } catch {}
+      renderPhForm();
+    });
+  };
+
+  const renderPhForm = () => {
+    phBody.innerHTML = `
+      <p style="margin:0;font-size:14.5px;color:var(--mut)">
+        ${esc(CONFIG.jornada.detalle)}. Déjanos tus datos para desbloquear el enlace directo a Google Drive.
+      </p>
+      <form id="phForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="ph_nombre">Nombre completo *</label>
+          <input id="ph_nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej. Carlos Pérez">
+        </div>
+        <div class="field">
+          <label for="ph_correo">Correo electrónico *</label>
+          <input id="ph_correo" name="correo" type="email" autocomplete="email" required placeholder="correo@ejemplo.com">
+        </div>
+        <div class="field">
+          <label for="ph_wa">WhatsApp *</label>
+          <input id="ph_wa" name="wa" type="tel" autocomplete="tel" required placeholder="809-000-0000">
+        </div>
+        <div class="field">
+          <label for="ph_equipo">Equipo o academia *</label>
+          <input id="ph_equipo" name="equipo" type="text" required placeholder="Ej. Academia del Este">
+        </div>
+        <label class="ck">
+          <input id="c_ph" type="checkbox" required>
+          <span>Acepto que R-Frames guarde estos datos y me contacte sobre fotos y servicios conforme a las <a class="text-link" href="politicas.html#privacidad" target="_blank" rel="noopener">políticas de privacidad</a>. *</span>
+        </label>
+        <p class="form-err" id="phErr" hidden></p>
+        <button class="btn btn-primary btn-block" id="phGo" type="submit">Ver fotos</button>
+      </form>
+    `;
+
+    const form = $("#phForm", phBody);
+    const err = $("#phErr", phBody);
+    const btn = $("#phGo", phBody);
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $$(".field", form).forEach((f) => f.classList.remove("is-invalid"));
+      err.hidden = true;
+
+      const d = {
+        nombre: $("#ph_nombre").value.trim(),
+        correo: $("#ph_correo").value.trim(),
+        wa: $("#ph_wa").value.trim(),
+        equipo: $("#ph_equipo").value.trim(),
+      };
+      const consent = $("#c_ph").checked;
+
+      const invalid = [];
+      if (!d.nombre) invalid.push("#ph_nombre");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) invalid.push("#ph_correo");
+      const digits = cleanDigits(d.wa);
+      if (digits.length < 8 || digits.length > 15) invalid.push("#ph_wa");
+      if (!d.equipo) invalid.push("#ph_equipo");
+
+      if (invalid.length || !consent) {
+        invalid.forEach((id) => $(id)?.closest(".field")?.classList.add("is-invalid"));
+        err.textContent = "Completa todos los campos obligatorios con un correo y WhatsApp válidos, y acepta la autorización.";
+        err.hidden = false;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enviando…";
+
+      try {
+        await fetch(CONFIG.jornada.sheetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams({
+            ...d,
+            jornada: CONFIG.jornada.detalle,
+            pagina: location.href,
+          }),
+        });
+      } catch {
+        /* si falla el registro, igual mostramos las fotos */
+      }
+
+      try {
+        localStorage.setItem(LEAD_KEY, JSON.stringify({ nombre: d.nombre, t: Date.now() }));
+      } catch {}
+
+      renderPhUnlocked(d.nombre);
+    });
+  };
+
+  const openPhotos = () => {
+    let saved = null;
+    try {
+      const raw = localStorage.getItem(LEAD_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch {}
+
+    if (saved && saved.nombre) {
+      renderPhUnlocked(saved.nombre);
+    } else {
+      renderPhForm();
+    }
+    phDlg?.showModal();
+  };
+
+  $$("[data-open-photos]").forEach((el) => {
+    el.addEventListener("click", openPhotos);
+  });
+
+  /* -------------------------------------------------------------
+     3-Step Booking Modal (#bk)
+  ------------------------------------------------------------- */
+  const bkDlg = $("#bk");
+  const bkTitle = $("#bkTitle");
+  const bkStepLabel = $("#bkStepLabel");
+  const bkBody = $("#bkBody");
+  const progressBars = $$(".progress-bars span", bkDlg);
+
+  const S = {
+    kind: "team",
+    pkg: "Pro",
+    d: {},
+  };
+
+  const setProgress = (step, title) => {
+    bkStepLabel.textContent = `PASO ${step} DE 3`;
+    bkTitle.textContent = title;
+    progressBars.forEach((bar, i) => bar.classList.toggle("is-on", i < step));
+    if (bkBody) bkBody.scrollTop = 0;
+  };
+
+  const renderStep1 = () => {
+    setProgress(1, "¿Qué necesitas?");
+    bkBody.innerHTML = `
+      <p style="margin:0;font-size:14.5px;color:var(--mut)">
+        Elige el tipo de cobertura para preparar tu solicitud y enviarla directo por WhatsApp.
+      </p>
+      <div class="choice-list">
+        <button class="choice-card" type="button" data-pick="team">
+          <div>
+            <strong>Cobertura para mi equipo</strong>
+            <span>Team Matchday · 25–40 fotos editadas desde RD$3,000</span>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="choice-card" type="button" data-pick="player">
+          <div>
+            <strong>Fotos de un jugador</strong>
+            <span>My Player Experience · Starter (3), Pro (6) o Elite (10)</span>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="choice-card" type="button" data-pick="proposal">
+          <div>
+            <strong>Propuesta para academia u organizador</strong>
+            <span>Jornadas completas, torneos o temporada</span>
+          </div>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    `;
+
+    $$("[data-pick]", bkBody).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        S.kind = btn.dataset.pick;
+        S.d = {};
+        renderStep2();
+      });
+    });
+  };
+
+  const renderStep2 = () => {
+    const titles = {
+      team: "Cobertura de equipo",
+      player: "Reserva de jugador",
+      proposal: "Solicitar propuesta",
+    };
+    setProgress(2, titles[S.kind]);
+
+    const val = (k) => esc(S.d[k] || "");
+
+    if (S.kind === "team") {
+      bkBody.innerHTML = `
+        <form id="bkForm" class="form-grid two-col" novalidate>
+          <div class="field">
+            <label for="f_academia">Academia *</label>
+            <input id="f_academia" required value="${val("academia")}" placeholder="Nombre de la academia">
+          </div>
+          <div class="field">
+            <label for="f_cat">Categoría *</label>
+            <input id="f_cat" required value="${val("categoria")}" placeholder="Ej. Sub-12">
+          </div>
+          <div class="field">
+            <label for="f_resp">Nombre del responsable *</label>
+            <input id="f_resp" required value="${val("responsable")}" placeholder="Entrenador o delegado">
+          </div>
+          <div class="field">
+            <label for="f_wa">WhatsApp *</label>
+            <input id="f_wa" type="tel" required value="${val("wa")}" placeholder="809-000-0000">
+          </div>
+          <div class="field">
+            <label for="f_fecha">Fecha del partido *</label>
+            <input id="f_fecha" type="date" required value="${val("fecha")}">
+          </div>
+          <div class="field">
+            <label for="f_hora">Hora</label>
+            <input id="f_hora" type="time" value="${val("hora")}">
+          </div>
+          <div class="field full">
+            <label for="f_cancha">Cancha / lugar *</label>
+            <input id="f_cancha" required value="${val("cancha")}" placeholder="Nombre de la cancha o complejo">
+          </div>
+          <div class="field full">
+            <label for="f_rival">Rival (si aplica)</label>
+            <input id="f_rival" value="${val("rival")}" placeholder="Nombre del equipo rival">
+          </div>
+          <div class="field full">
+            <label for="f_pub">Publicación de imágenes</label>
+            <select id="f_pub">
+              <option value="No autorizada">NO se autoriza publicación</option>
+              <option value="Autorizada" ${S.d.pub === "Autorizada" ? "selected" : ""}>Autorizo publicación (cuento con el consentimiento de los representantes)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f_obs">Observaciones</label>
+            <textarea id="f_obs" placeholder="Detalles adicionales del uniforme o partido">${val("obs")}</textarea>
+          </div>
+          <div class="field full">
+            <label class="ck">
+              <input id="c_guard" type="checkbox" required ${S.d.guard ? "checked" : ""}>
+              <span>Declaro contar con la autorización de los representantes para fotografiar a los menores del equipo. *</span>
+            </label>
+          </div>
+          <div class="field full">
+            <label class="ck">
+              <input id="c_terms" type="checkbox" required ${S.d.terms ? "checked" : ""}>
+              <span>Acepto las <a class="text-link" href="politicas.html" target="_blank" rel="noopener">condiciones de reserva</a> y el uso de estos datos para gestionar la solicitud. *</span>
+            </label>
+          </div>
+          <p class="form-err full" id="bkErr" hidden></p>
+          <div class="modal-actions full">
+            <button class="btn btn-outline btn-sm" type="button" id="bkBack">Atrás</button>
+            <button class="btn btn-primary btn-sm" type="submit">Continuar</button>
+          </div>
+        </form>
+      `;
+    } else if (S.kind === "player") {
+      bkBody.innerHTML = `
+        <form id="bkForm" class="form-grid two-col" novalidate>
+          <div class="field full">
+            <label for="f_pkg">Paquete</label>
+            <select id="f_pkg">
+              <option value="Starter" ${S.pkg === "Starter" ? "selected" : ""}>Starter — 3 fotos — RD$350</option>
+              <option value="Pro" ${S.pkg === "Pro" ? "selected" : ""}>Pro — 6 fotos — RD$600</option>
+              <option value="Elite" ${S.pkg === "Elite" ? "selected" : ""}>Elite — 10 fotos — RD$900</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f_rep">Nombre del padre, madre o representante *</label>
+            <input id="f_rep" required value="${val("rep")}" placeholder="Nombre completo">
+          </div>
+          <div class="field">
+            <label for="f_jug">Nombre del jugador *</label>
+            <input id="f_jug" required value="${val("jugador")}" placeholder="Nombre y apellido">
+          </div>
+          <div class="field">
+            <label for="f_num">Número de camiseta *</label>
+            <input id="f_num" required value="${val("numero")}" placeholder="Ej. 10">
+          </div>
+          <div class="field">
+            <label for="f_academia">Academia *</label>
+            <input id="f_academia" required value="${val("academia")}" placeholder="Nombre de la academia">
+          </div>
+          <div class="field">
+            <label for="f_cat">Categoría *</label>
+            <input id="f_cat" required value="${val("categoria")}" placeholder="Ej. Sub-11">
+          </div>
+          <div class="field">
+            <label for="f_fecha">Fecha del partido *</label>
+            <input id="f_fecha" type="date" required value="${val("fecha")}">
+          </div>
+          <div class="field">
+            <label for="f_hora">Hora</label>
+            <input id="f_hora" type="time" value="${val("hora")}">
+          </div>
+          <div class="field">
+            <label for="f_cancha">Cancha / lugar *</label>
+            <input id="f_cancha" required value="${val("cancha")}" placeholder="Cancha o sede">
+          </div>
+          <div class="field">
+            <label for="f_wa">WhatsApp *</label>
+            <input id="f_wa" type="tel" required value="${val("wa")}" placeholder="809-000-0000">
+          </div>
+          <div class="field full">
+            <label for="f_pub">Publicación de imágenes</label>
+            <select id="f_pub">
+              <option value="No autorizada">NO autorizo publicación (solo entrega privada)</option>
+              <option value="Autorizada" ${S.d.pub === "Autorizada" ? "selected" : ""}>SÍ autorizo publicar en redes y portafolio</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label class="ck">
+              <input id="c_guard" type="checkbox" required ${S.d.guard ? "checked" : ""}>
+              <span>Soy el padre, madre o representante legal del menor y autorizo que sea fotografiado durante el partido. *</span>
+            </label>
+          </div>
+          <div class="field full">
+            <label class="ck">
+              <input id="c_terms" type="checkbox" required ${S.d.terms ? "checked" : ""}>
+              <span>Acepto las <a class="text-link" href="politicas.html" target="_blank" rel="noopener">condiciones de reserva</a> y el uso de estos datos para gestionar la solicitud. *</span>
+            </label>
+          </div>
+          <p class="form-err full" id="bkErr" hidden></p>
+          <div class="modal-actions full">
+            <button class="btn btn-outline btn-sm" type="button" id="bkBack">Atrás</button>
+            <button class="btn btn-primary btn-sm" type="submit">Continuar</button>
+          </div>
+        </form>
+      `;
+    } else {
+      bkBody.innerHTML = `
+        <form id="bkForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="f_org">Academia, club u organizador *</label>
+            <input id="f_org" required value="${val("org")}" placeholder="Nombre de la institución o torneo">
+          </div>
+          <div class="field">
+            <label for="f_contacto">Nombre del contacto *</label>
+            <input id="f_contacto" required value="${val("contacto")}" placeholder="Nombre completo">
+          </div>
+          <div class="field">
+            <label for="f_wa">WhatsApp *</label>
+            <input id="f_wa" type="tel" required value="${val("wa")}" placeholder="809-000-0000">
+          </div>
+          <div class="field">
+            <label for="f_alcance">Alcance *</label>
+            <select id="f_alcance" required>
+              <option value="Jornada completa" ${S.d.alcance === "Jornada completa" ? "selected" : ""}>Jornada completa</option>
+              <option value="Varias categorías" ${S.d.alcance === "Varias categorías" ? "selected" : ""}>Varias categorías</option>
+              <option value="Torneo" ${S.d.alcance === "Torneo" ? "selected" : ""}>Torneo</option>
+              <option value="Temporada" ${S.d.alcance === "Temporada" ? "selected" : ""}>Temporada</option>
+              <option value="Otro" ${S.d.alcance === "Otro" ? "selected" : ""}>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f_det">Detalles (fechas, sede, categorías) *</label>
+            <textarea id="f_det" required placeholder="Cuéntanos fechas aproximadas, sede y cantidad de partidos">${val("det")}</textarea>
+          </div>
+          <label class="ck">
+            <input id="c_terms" type="checkbox" required ${S.d.terms ? "checked" : ""}>
+            <span>Acepto las <a class="text-link" href="politicas.html" target="_blank" rel="noopener">condiciones de reserva</a> y el uso de estos datos para gestionar la solicitud. *</span>
+          </label>
+          <p class="form-err" id="bkErr" hidden></p>
+          <div class="modal-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="bkBack">Atrás</button>
+            <button class="btn btn-primary btn-sm" type="submit">Continuar</button>
+          </div>
+        </form>
+      `;
+    }
+
+    $("#bkBack", bkBody)?.addEventListener("click", renderStep1);
+
+    const form = $("#bkForm", bkBody);
+    const err = $("#bkErr", bkBody);
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      $$(".field", form).forEach((f) => f.classList.remove("is-invalid"));
+      err.hidden = true;
+
+      let missing = false;
+      $$("[required]", form).forEach((el) => {
+        if (el.type === "checkbox") {
+          if (!el.checked) missing = true;
+        } else if (!el.value.trim()) {
+          missing = true;
+          el.closest(".field")?.classList.add("is-invalid");
+        }
+      });
+
+      const waDigits = cleanDigits($("#f_wa", form)?.value);
+      if (waDigits.length < 8 || waDigits.length > 15) {
+        missing = true;
+        $("#f_wa", form)?.closest(".field")?.classList.add("is-invalid");
+      }
+
+      if (missing) {
+        err.textContent = "Revisa los campos obligatorios (incluyendo un WhatsApp válido) y las autorizaciones requeridas.";
+        err.hidden = false;
+        return;
+      }
+
+      if (S.kind === "team") {
+        S.d = {
+          academia: $("#f_academia").value.trim(),
+          categoria: $("#f_cat").value.trim(),
+          responsable: $("#f_resp").value.trim(),
+          wa: $("#f_wa").value.trim(),
+          fecha: $("#f_fecha").value,
+          hora: $("#f_hora").value,
+          cancha: $("#f_cancha").value.trim(),
+          rival: $("#f_rival").value.trim(),
+          pub: $("#f_pub").value,
+          obs: $("#f_obs").value.trim(),
+          guard: $("#c_guard").checked,
+          terms: $("#c_terms").checked,
+        };
+      } else if (S.kind === "player") {
+        S.pkg = $("#f_pkg").value;
+        selectPackage(S.pkg);
+        S.d = {
+          rep: $("#f_rep").value.trim(),
+          jugador: $("#f_jug").value.trim(),
+          numero: $("#f_num").value.trim(),
+          academia: $("#f_academia").value.trim(),
+          categoria: $("#f_cat").value.trim(),
+          fecha: $("#f_fecha").value,
+          hora: $("#f_hora").value,
+          cancha: $("#f_cancha").value.trim(),
+          wa: $("#f_wa").value.trim(),
+          pub: $("#f_pub").value,
+          guard: $("#c_guard").checked,
+          terms: $("#c_terms").checked,
+        };
+      } else {
+        S.d = {
+          org: $("#f_org").value.trim(),
+          contacto: $("#f_contacto").value.trim(),
+          wa: $("#f_wa").value.trim(),
+          alcance: $("#f_alcance").value,
+          det: $("#f_det").value.trim(),
+          terms: $("#c_terms").checked,
+        };
+      }
+
+      renderStep3();
+    });
+  };
+
+  const buildSummaryLines = () => {
+    if (S.kind === "team") {
+      return [
+        ["Servicio", "Team Matchday (Cobertura de equipo)"],
+        ["Academia", S.d.academia],
+        ["Categoría", S.d.categoria],
+        ["Responsable", S.d.responsable],
+        ["WhatsApp", S.d.wa],
+        ["Fecha", S.d.fecha + (S.d.hora ? ` · ${S.d.hora}` : "")],
+        ["Cancha / lugar", S.d.cancha],
+        ...(S.d.rival ? [["Rival", S.d.rival]] : []),
+        ["Publicación de imágenes", S.d.pub],
+        ...(S.d.obs ? [["Observaciones", S.d.obs]] : []),
+        ["Tarifa referencia", "Desde RD$3,000 (Liga del Este)"],
+      ];
+    }
+
+    if (S.kind === "player") {
+      const p = CONFIG.packages[S.pkg] || CONFIG.packages.Pro;
+      return [
+        ["Servicio", `My Player Experience — ${p.name}`],
+        ["Paquete", `${p.name} (${p.fotos}) · ${p.price}`],
+        ["Representante", S.d.rep],
+        ["Jugador", `${S.d.jugador} (#${S.d.numero})`],
+        ["Academia", S.d.academia],
+        ["Categoría", S.d.categoria],
+        ["Fecha", S.d.fecha + (S.d.hora ? ` · ${S.d.hora}` : "")],
+        ["Cancha / lugar", S.d.cancha],
+        ["WhatsApp", S.d.wa],
+        ["Publicación de imágenes", S.d.pub],
+      ];
+    }
+
+    return [
+      ["Servicio", "Propuesta para academia u organizador"],
+      ["Organización", S.d.org],
+      ["Contacto", S.d.contacto],
+      ["WhatsApp", S.d.wa],
+      ["Alcance", S.d.alcance],
+      ["Detalles", S.d.det],
+    ];
+  };
+
+  const renderStep3 = () => {
+    setProgress(3, "Confirmar por WhatsApp");
+    const lines = buildSummaryLines();
+    const header = S.kind === "proposal"
+      ? "*R-Frames — Solicitud de propuesta*"
+      : "*R-Frames — Nueva reserva*";
+    const msg = `${header}\n\n${lines.map(([a, b]) => `*${a}:* ${b}`).join("\n")}\n\nEstado: pendiente de confirmación.`;
+    const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+    bkBody.innerHTML = `
+      <p style="margin:0;font-size:14.5px;color:var(--mut)">
+        Revisa los datos de tu solicitud y envíala por WhatsApp para confirmar disponibilidad y asignar fotógrafo.
+      </p>
+      <div class="summary-box">
+        ${lines.map(([a, b]) => `<div class="summary-row"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`).join("")}
+      </div>
+      <a class="btn btn-primary btn-block" id="b2" href="${esc(waUrl)}" target="_blank" rel="noopener">
+        <span>Enviar por WhatsApp</span>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </a>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" type="button" id="bkEdit">Editar datos</button>
+        <button class="btn btn-glass btn-sm" type="button" id="bkCopy">Copiar mensaje</button>
+      </div>
+      <p class="wa-note">WhatsApp directo: ${esc(CONFIG.whatsappDisplay)} · Estado: pendiente de confirmación</p>
+    `;
+
+    $("#bkEdit", bkBody)?.addEventListener("click", renderStep2);
+    const copyBtn = $("#bkCopy", bkBody);
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyBtn.textContent = "¡Mensaje copiado!";
+        setTimeout(() => { copyBtn.textContent = "Copiar mensaje"; }, 2200);
+      } catch {
+        copyBtn.textContent = "Usa Enviar por WhatsApp";
+      }
+    });
+  };
+
+  const openBook = (mode = "choose", pkg = null) => {
+    if (pkg && CONFIG.packages[pkg]) {
+      S.pkg = pkg;
+      selectPackage(pkg);
+    } else {
+      S.pkg = selectedPkg;
+    }
+
+    if (mode === "team" || mode === "player" || mode === "proposal") {
+      S.kind = mode;
+      S.d = {};
+      renderStep2();
+    } else {
+      renderStep1();
+    }
+    bkDlg?.showModal();
+  };
+
+  $$("[data-book]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openBook(btn.dataset.book, btn.dataset.pkgVal || null);
+    });
+  });
+})();

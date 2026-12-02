@@ -1,190 +1,754 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>R-Frames — Fotografía deportiva · Liga del Este</title>
-<meta name="description" content="R-Frames: equipo de fotografía deportiva para academias y jugadores de la Liga del Este, República Dominicana. Cobertura de partidos y entrega digital en alta resolución.">
-<meta name="theme-color" content="#0b0c0b">
-<meta property="og:title" content="R-Frames — Fotografía deportiva · Liga del Este">
-<meta property="og:description" content="Cada partido merece su frame. Cobertura de equipos y jugadores de la Liga del Este.">
-<meta property="og:image" content="img/hero.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>R-Frames — Fotografía deportiva · Liga del Este</title>
+  <meta name="description" content="Equipo de fotógrafos deportivos en República Dominicana. Cobertura de partidos, seguimiento personalizado de jugadores y galerías digitales HD para la Liga del Este.">
+  <meta name="theme-color" content="#080908">
+  <meta property="og:title" content="R-Frames — Fotografía deportiva · Liga del Este">
+  <meta property="og:description" content="Cada partido merece su frame. Cobertura fotográfica de fútbol base en la Liga del Este, República Dominicana.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/hero.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="img/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="R-Frames, inicio">
-      <svg class="mark" viewBox="0 0 80 80" aria-hidden="true"><path class="c" d="M10 26V10h16M54 10h16v16M70 54v16H54M26 70H10V54"/><path class="r" d="M30 60V21h12a10 10 0 0 1 0 20H30M41 41l11 19"/></svg>
-      <span>R<b>-</b>FRAMES</span>
+  <!-- Subtle atmospheric film grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="R-Frames inicio">
+        <svg class="brand-mark" viewBox="0 0 80 80" width="34" height="34" aria-hidden="true">
+          <rect width="80" height="80" rx="16" fill="#0b0c0b"/>
+          <g fill="none" stroke="#c6ff2e" stroke-width="5.5" stroke-linecap="square">
+            <path d="M10 26V10h16M54 10h16v16M70 54v16H54M26 70H10V54"/>
+          </g>
+          <path d="M30 60V21h12a10 10 0 0 1 0 20H30M41 41l11 19" fill="none" stroke="#f4f6f3" stroke-width="7" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-word">R<span class="ac">-</span>FRAMES</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#jornada">Fotos de la jornada</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#liga">Liga del Este</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="nav-wa" href="https://wa.me/18094616157" target="_blank" rel="noopener" aria-label="WhatsApp R-Frames">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>809-461-6157</span>
+        </a>
+        <button class="btn btn-primary btn-sm" type="button" data-book="choose">
+          <span>Reservar</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="img/hero.jpg" alt="Jugador juvenil disputando un partido de fútbol en la Liga del Este" fetchpriority="high">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <!-- Camera Viewfinder HUD -->
+      <div class="vf-hud" aria-hidden="true">
+        <span class="vf-corner tl"></span>
+        <span class="vf-corner tr"></span>
+        <span class="vf-corner bl"></span>
+        <span class="vf-corner br"></span>
+        <div class="vf-top-meta">
+          <span class="vf-rec"><i class="rec-dot"></i> REC</span>
+          <span class="vf-sep">·</span>
+          <span class="vf-cam">AF-C · RAW HD</span>
+        </div>
+        <div class="vf-top-exif">1/2000s &nbsp;·&nbsp; f/2.8 &nbsp;·&nbsp; ISO 800</div>
+        <div class="vf-reticle">
+          <span></span>
+        </div>
+      </div>
+
+      <div class="wrap hero-content">
+        <div class="hero-main">
+          <div class="eyebrow-pill">
+            <span class="dot"></span>
+            <span>FOTOGRAFÍA DEPORTIVA · LIGA DEL ESTE · RD</span>
+          </div>
+
+          <h1 class="hero-title">
+            CADA PARTIDO<br>
+            MERECE SU <span class="ac-text">FRAME.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Un equipo de fotógrafos deportivos en la cancha para capturar la pasión, el esfuerzo y los momentos que merecen quedarse para siempre.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" type="button" data-book="choose">
+              <span>Reservar cobertura</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="btn btn-glass btn-lg" type="button" data-open-photos>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <circle cx="12" cy="12" r="3.5"/>
+                <path d="M7 5l1.5-2h7L17 5"/>
+              </svg>
+              <span>Ver fotos de la jornada</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Resumen rápido">
+          <div class="hero-card-mini">
+            <div class="mono-label">PRÓXIMA COBERTURA</div>
+            <div class="mini-row">
+              <div>
+                <strong>Team Matchday</strong>
+                <span>Desde RD$3,000 / partido</span>
+              </div>
+              <button class="mini-go" type="button" data-book="team" aria-label="Reservar cobertura de equipo">→</button>
+            </div>
+            <div class="mini-divider"></div>
+            <div class="mini-row">
+              <div>
+                <strong>My Player Experience</strong>
+                <span>Paquetes desde RD$350</span>
+              </div>
+              <button class="mini-go" type="button" data-book="player" aria-label="Reservar paquete de jugador">→</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KINETIC TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>LIGA DEL ESTE</span><i>✦</i>
+          <span>ENTREGA DIGITAL HD</span><i>✦</i>
+          <span>FÚTBOL BASE RD</span><i>✦</i>
+          <span>TEAM MATCHDAY</span><i>✦</i>
+          <span>MY PLAYER EXPERIENCE</span><i>✦</i>
+          <span>FOTÓGRAFOS EN CANCHA</span><i>✦</i>
+        </div>
+        <div class="ticker-group">
+          <span>LIGA DEL ESTE</span><i>✦</i>
+          <span>ENTREGA DIGITAL HD</span><i>✦</i>
+          <span>FÚTBOL BASE RD</span><i>✦</i>
+          <span>TEAM MATCHDAY</span><i>✦</i>
+          <span>MY PLAYER EXPERIENCE</span><i>✦</i>
+          <span>FOTÓGRAFOS EN CANCHA</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY METRICS -->
+    <section class="stats-band" aria-label="Cifras de servicio">
+      <div class="wrap">
+        <div class="stats-grid">
+          <article class="stat-item reveal">
+            <div class="stat-num">25–40</div>
+            <p class="stat-label">fotos editadas por partido de equipo</p>
+          </article>
+          <article class="stat-item reveal" style="--delay: 80ms">
+            <div class="stat-num">HD</div>
+            <p class="stat-label">entrega digital en alta resolución</p>
+          </article>
+          <article class="stat-item reveal" style="--delay: 160ms">
+            <div class="stat-num">1:1</div>
+            <p class="stat-label">un fotógrafo asignado a cada partido</p>
+          </article>
+          <article class="stat-item reveal" style="--delay: 240ms">
+            <div class="stat-num">100%</div>
+            <p class="stat-label">fútbol base real, en la cancha</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTOS DE LA JORNADA -->
+    <section class="sec" id="jornada">
+      <div class="wrap">
+        <div class="jornada-banner reveal">
+          <div class="jornada-bg" aria-hidden="true">
+            <img src="img/g6.jpg" alt="" loading="lazy">
+            <div class="jornada-scrim"></div>
+          </div>
+
+          <div class="jornada-content">
+            <div class="jornada-left">
+              <div class="badge-live">
+                <i class="rec-dot"></i>
+                <span>FOTOS DE LA JORNADA</span>
+              </div>
+              <h2 class="sec-title">MIRA LAS FOTOS DE LA <span class="ac-text">ÚLTIMA JORNADA.</span></h2>
+              <p class="sec-copy">
+                Liga del Este · Jornada más reciente. Déjanos tus datos y te damos acceso directo a la galería completa en Google Drive.
+              </p>
+              <div class="jornada-actions">
+                <button class="btn btn-primary btn-lg" type="button" data-open-photos>
+                  <span>Ver fotos de la jornada</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                  </svg>
+                </button>
+                <span class="mono-hint">Acceso inmediato a Google Drive</span>
+              </div>
+            </div>
+
+            <div class="jornada-thumbs" aria-hidden="true">
+              <figure class="thumb-card t1">
+                <img src="img/g3.jpg" alt="" loading="lazy">
+              </figure>
+              <figure class="thumb-card t2">
+                <img src="img/g8.jpg" alt="" loading="lazy">
+              </figure>
+              <figure class="thumb-card t3">
+                <img src="img/g4.jpg" alt="" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="sec" id="servicios">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <div>
+            <span class="eyebrow">SERVICIOS</span>
+            <h2 class="sec-title">ELIGE CÓMO CONTAR LA <span class="ac-text">HISTORIA</span></h2>
+          </div>
+          <p class="sec-sub">Dos experiencias diseñadas para la realidad de la cancha: cobertura integral para clubes o seguimiento individual para tu jugador.</p>
+        </header>
+
+        <div class="services-grid">
+          <!-- Team Matchday -->
+          <article class="service-card service-featured reveal">
+            <div class="service-top">
+              <div class="service-tag-row">
+                <span class="chip-outline">Para equipos</span>
+                <span class="chip-lime">Más completo</span>
+              </div>
+              <h3 class="service-name">Team Matchday</h3>
+              <p class="service-desc">
+                La historia completa de tu equipo, desde el primer minuto hasta el pitazo final.
+              </p>
+            </div>
+
+            <div class="service-price-box">
+              <div class="price-main">Desde RD$3,000 <small>por equipo y partido</small></div>
+              <div class="price-note">Precio exclusivo Liga del Este</div>
+            </div>
+
+            <ul class="check-list">
+              <li>Una fotografía grupal oficial</li>
+              <li>Entre 25 y 40 fotografías editadas del encuentro</li>
+              <li>Jugadas, celebraciones, emociones y momentos destacados</li>
+              <li>Cuerpo técnico y ambiente deportivo</li>
+              <li>Galería digital para el equipo y sus redes</li>
+            </ul>
+
+            <div class="service-foot">
+              <button class="btn btn-primary btn-block" type="button" data-book="team">
+                <span>Reservar para mi equipo</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+              <p class="fine-print">Duración, disponibilidad y cantidad final de fotografías se confirman al reservar.</p>
+            </div>
+          </article>
+
+          <!-- My Player Experience -->
+          <article class="service-card reveal" style="--delay: 100ms">
+            <div class="service-top">
+              <div class="service-tag-row">
+                <span class="chip-outline">Para familias</span>
+              </div>
+              <h3 class="service-name">My Player Experience</h3>
+              <p class="service-desc">
+                Tu jugador tiene una historia que merece ser contada. Un fotógrafo de nuestro equipo sigue sus mejores momentos durante el partido.
+              </p>
+            </div>
+
+            <div class="service-price-box">
+              <div class="price-main">Desde RD$350 <small>por paquete</small></div>
+              <div class="price-note">Paquetes Starter (3), Pro (6) y Elite (10)</div>
+            </div>
+
+            <ul class="check-list">
+              <li>Seguimiento fotográfico personalizado durante el juego</li>
+              <li>Paquetes flexibles de 3, 6 o 10 fotos editadas</li>
+              <li>Entrega digital privada en alta resolución</li>
+              <li>Control total sobre la privacidad y autorización de publicación</li>
+            </ul>
+
+            <div class="service-foot">
+              <a class="btn btn-outline btn-block" href="#paquetes">
+                <span>Ver paquetes de jugador</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+              </a>
+              <p class="fine-print">Las fotografías dependen de la participación del jugador y de las condiciones del partido.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAQUETES MY PLAYER -->
+    <section class="sec sec-alt" id="paquetes">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <div>
+            <span class="eyebrow">MY PLAYER EXPERIENCE</span>
+            <h2 class="sec-title">PAQUETES PARA <span class="ac-text">JUGADOR</span></h2>
+          </div>
+          <p class="sec-sub">Selecciona el paquete ideal para tu hijo o hija y reserva en menos de un minuto por WhatsApp.</p>
+        </header>
+
+        <div class="packages-grid" role="radiogroup" aria-label="Paquetes para jugador">
+          <!-- Starter -->
+          <article class="pkg-card reveal" data-pkg="Starter" tabindex="0" role="radio" aria-checked="false">
+            <div class="pkg-header">
+              <span class="pkg-tier">STARTER</span>
+              <span class="pkg-count">3 fotos</span>
+            </div>
+            <div class="pkg-price">
+              <strong>RD$350</strong>
+              <span>Precio exclusivo Liga del Este</span>
+            </div>
+            <ul class="check-list compact">
+              <li>3 fotografías editadas</li>
+              <li>Seguimiento fotográfico personalizado</li>
+              <li>Entrega digital privada</li>
+            </ul>
+            <button class="btn btn-outline btn-block" type="button" data-book="player" data-pkg-val="Starter">
+              Reservar Starter
+            </button>
+          </article>
+
+          <!-- Pro -->
+          <article class="pkg-card is-selected is-popular reveal" data-pkg="Pro" tabindex="0" role="radio" aria-checked="true" style="--delay: 90ms">
+            <div class="pkg-popular-badge">Más elegido</div>
+            <div class="pkg-header">
+              <span class="pkg-tier">PRO</span>
+              <span class="pkg-count">6 fotos</span>
+            </div>
+            <div class="pkg-price">
+              <strong>RD$600</strong>
+              <span>Precio exclusivo Liga del Este</span>
+            </div>
+            <ul class="check-list compact">
+              <li>6 fotografías editadas</li>
+              <li>Mayor selección de jugadas y emociones</li>
+              <li>Entrega digital en alta resolución</li>
+            </ul>
+            <button class="btn btn-primary btn-block" type="button" data-book="player" data-pkg-val="Pro">
+              Reservar Pro
+            </button>
+          </article>
+
+          <!-- Elite -->
+          <article class="pkg-card reveal" data-pkg="Elite" tabindex="0" role="radio" aria-checked="false" style="--delay: 180ms">
+            <div class="pkg-header">
+              <span class="pkg-tier">ELITE</span>
+              <span class="pkg-count">10 fotos</span>
+            </div>
+            <div class="pkg-price">
+              <strong>RD$900</strong>
+              <span>Precio exclusivo Liga del Este</span>
+            </div>
+            <ul class="check-list compact">
+              <li>10 fotografías editadas</li>
+              <li>Selección ampliada de momentos destacados</li>
+              <li>Edición profesional en alta resolución</li>
+            </ul>
+            <button class="btn btn-outline btn-block" type="button" data-book="player" data-pkg-val="Elite">
+              Reservar Elite
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGA DEL ESTE -->
+    <section class="sec" id="liga">
+      <div class="wrap">
+        <div class="liga-split">
+          <div class="liga-left reveal">
+            <span class="eyebrow">LIGA DEL ESTE</span>
+            <h2 class="sec-title">PRECIOS EXCLUSIVOS PARA LA <span class="ac-text">LIGA DEL ESTE.</span></h2>
+            <p class="sec-copy">
+              Todos los precios de esta página son exclusivos para equipos y familias de academias que participan en la Liga del Este. Verificamos la participación al confirmar la reserva.
+            </p>
+            <div class="liga-quote-box">
+              <p>¿Tu equipo no juega en la Liga del Este? Escríbenos y te enviamos una cotización a medida.</p>
+              <button class="btn btn-glass btn-sm" type="button" data-book="proposal">Solicitar cotización</button>
+            </div>
+          </div>
+
+          <div class="liga-right">
+            <button class="liga-row reveal" type="button" data-book="team">
+              <div class="liga-row-body">
+                <span class="mono-tag">01 / EQUIPO</span>
+                <h3>Team Matchday · desde RD$3,000</h3>
+                <p>Cobertura completa de tu equipo por partido.</p>
+              </div>
+              <span class="liga-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="liga-row reveal" type="button" data-book="player" style="--delay: 80ms">
+              <div class="liga-row-body">
+                <span class="mono-tag">02 / JUGADOR</span>
+                <h3>My Player · desde RD$350</h3>
+                <p>Paquetes de 3, 6 o 10 fotos editadas de tu jugador.</p>
+              </div>
+              <span class="liga-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="liga-row reveal" type="button" data-book="proposal" style="--delay: 160ms">
+              <div class="liga-row-body">
+                <span class="mono-tag">03 / ACADEMIAS</span>
+                <h3>Temporada completa · a cotizar</h3>
+                <p>Propuestas para academias de la liga que quieren cobertura toda la temporada.</p>
+              </div>
+              <span class="liga-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="sec sec-alt" id="galeria">
+      <div class="wrap">
+        <div class="gal-head reveal">
+          <div>
+            <span class="eyebrow">GALERÍA</span>
+            <h2 class="sec-title">MOMENTOS QUE HABLAN <span class="ac-text">POR SÍ SOLOS.</span></h2>
+          </div>
+
+          <div class="gal-filters" role="tablist" aria-label="Filtrar fotografías por categoría">
+            <button class="filter-chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              Todos <span class="count">9</span>
+            </button>
+            <button class="filter-chip" type="button" data-filter="equipos" role="tab" aria-selected="false">
+              Equipos <span class="count">2</span>
+            </button>
+            <button class="filter-chip" type="button" data-filter="accion" role="tab" aria-selected="false">
+              Acción <span class="count">3</span>
+            </button>
+            <button class="filter-chip" type="button" data-filter="celebraciones" role="tab" aria-selected="false">
+              Celebraciones <span class="count">2</span>
+            </button>
+            <button class="filter-chip" type="button" data-filter="jugadores" role="tab" aria-selected="false">
+              Jugadores <span class="count">2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated cleanly from JS for synchronized lightbox indexing -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="sec" id="proceso">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <div>
+            <span class="eyebrow">CÓMO FUNCIONA</span>
+            <h2 class="sec-title">DEL PITAZO INICIAL A TU <span class="ac-text">GALERÍA</span></h2>
+          </div>
+          <p class="sec-sub">Un proceso simple en tres pasos para que solo te preocupes de disfrutar el partido.</p>
+        </header>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <div class="process-num">01</div>
+            <h3>Reserva</h3>
+            <p>Elige cobertura de equipo o paquete de jugador y comparte los datos del partido por WhatsApp.</p>
+          </article>
+
+          <article class="process-card reveal" style="--delay: 100ms">
+            <div class="process-num">02</div>
+            <h3>Asignamos fotógrafo</h3>
+            <p>Confirmamos la fecha y asignamos a un fotógrafo de nuestro equipo para tu partido en cancha.</p>
+          </article>
+
+          <article class="process-card reveal" style="--delay: 200ms">
+            <div class="process-num">03</div>
+            <h3>Recibe tus fotos</h3>
+            <p>Seleccionamos y editamos las mejores imágenes y te las entregamos en formato digital HD.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMIAS & CLUBES CTA -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-bg" aria-hidden="true">
+            <img src="img/g1.jpg" alt="" loading="lazy">
+            <div class="cta-banner-scrim"></div>
+          </div>
+
+          <div class="cta-banner-body">
+            <span class="eyebrow">ACADEMIAS, CLUBES Y ORGANIZADORES</span>
+            <h2 class="sec-title">EL FÚTBOL TAMBIÉN SE CUENTA EN <span class="ac-text">IMÁGENES.</span></h2>
+            <p class="sec-copy">
+              Jornadas completas, torneos y temporadas: armamos la cobertura con los fotógrafos que tu evento necesite.
+            </p>
+            <div class="cta-banner-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-book="proposal">Solicitar una propuesta</button>
+              <button class="btn btn-glass btn-lg" type="button" data-book="choose">Reservar un partido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec sec-alt" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro reveal">
+          <span class="eyebrow">PREGUNTAS FRECUENTES</span>
+          <h2 class="sec-title">TODO LO QUE NECESITAS <span class="ac-text">SABER.</span></h2>
+          <p class="sec-copy">
+            Resolvemos las dudas más comunes sobre reservas, cobertura en cancha, entregas digitales y autorización de menores.
+          </p>
+          <div class="faq-contact">
+            <span>¿Tienes otra consulta?</span>
+            <a class="btn btn-outline btn-sm" href="https://wa.me/18094616157" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Cómo reservo una cobertura?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>Pulsa “Reservar”, elige equipo o jugador, completa los datos del partido y envía la solicitud por WhatsApp. La reserva queda pendiente hasta que la confirmemos contigo.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Quién toma las fotos?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>R-Frames es un equipo de fotógrafos deportivos. Al confirmar tu reserva asignamos a uno de nuestros fotógrafos a tu partido, y todos trabajan con el mismo estándar de calidad y edición.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Trabajan solo con la Liga del Este?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>Nuestro enfoque es la Liga del Este y sus tarifas especiales aplican a academias participantes. Para otros torneos o eventos, solicita una propuesta.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Con cuánto tiempo de anticipación debo reservar?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>Lo ideal es reservar de <strong>1 a 3 días antes</strong> del partido para asegurar fotógrafo, aunque también aceptamos solicitudes <strong>hasta el mismo día</strong> según disponibilidad en la jornada.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Cuándo recibo las fotografías?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>La entrega digital en alta resolución se realiza entre <strong>24 y 48 horas después del partido</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Puedo contratar fotos solo para mi hijo o hija?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>Sí. My Player Experience es una cobertura personalizada para un jugador, en paquetes Starter, Pro y Elite.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Y si el jugador no tiene suficientes fotos aprovechables?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>Si el jugador participa pocos minutos o no se logra alcanzar la cantidad del paquete, aplicamos <strong>reprogramación sin costo para el siguiente partido</strong> o un <strong>ajuste/reembolso proporcional</strong>. Consulta el detalle completo en nuestras <a class="text-link" href="politicas.html">Políticas de servicio</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>¿Cómo se autoriza la fotografía de menores?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-ans">
+              <p>En la reserva, el padre, madre o representante autoriza expresamente la fotografía y elige si autoriza o no la publicación. Contratar el servicio no implica autorizar su publicación.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio" aria-label="Volver arriba">
+          <svg class="brand-mark" viewBox="0 0 80 80" width="30" height="30" aria-hidden="true">
+            <rect width="80" height="80" rx="16" fill="#0b0c0b"/>
+            <g fill="none" stroke="#c6ff2e" stroke-width="5.5" stroke-linecap="square">
+              <path d="M10 26V10h16M54 10h16v16M70 54v16H54M26 70H10V54"/>
+            </g>
+            <path d="M30 60V21h12a10 10 0 0 1 0 20H30M41 41l11 19" fill="none" stroke="#f4f6f3" stroke-width="7" stroke-linecap="square"/>
+          </svg>
+          <span class="brand-word">R<span class="ac">-</span>FRAMES</span>
+        </a>
+        <p>Fotografía deportiva · Liga del Este · República Dominicana</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="politicas.html">Políticas de servicio y privacidad</a>
+        <span>·</span>
+        <a href="https://wa.me/18094616157" target="_blank" rel="noopener">WhatsApp 809-461-6157</a>
+        <span>·</span>
+        <span>© 2026 R-Frames</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav class="mob-nav" aria-label="Navegación móvil">
+    <a class="mob-item is-active" href="#inicio" data-sec="inicio">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Inicio</span>
     </a>
-    <nav aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#liga">Liga del Este</a>
-      <a href="#jornada">Fotos de la jornada</a>
-      <a href="#galeria">Galería</a>
-      <a href="#faq">Preguntas</a>
-      <button class="btn p sm" data-book>Reservar</button>
-    </nav>
-  </div>
-</header>
+    <a class="mob-item" href="#servicios" data-sec="servicios">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M7 9h10M7 13h6"/>
+      </svg>
+    <span>Servicios</span>
+    </a>
+    <button class="mob-item" type="button" data-open-photos>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span>Fotos</span>
+    </button>
+    <button class="mob-item mob-cta" type="button" data-book="choose">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Reservar</span>
+    </button>
+  </nav>
 
-<nav class="bottom" aria-label="Navegación móvil">
-  <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
-  <a href="#servicios"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Servicios</a>
-  <a href="#jornada" data-photos><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>Fotos</a>
-  <a href="#reservar" data-book class="hl"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservar</a>
-</nav>
-
-<main>
-<!-- HERO -->
-<section class="hero" id="inicio" aria-labelledby="h1">
-  <img src="img/hero.jpg" alt="Futbolista juvenil en pleno remate durante un partido" fetchpriority="high">
-  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">● REC</span><span class="meta">1/2000 · f2.8 · ISO 800</span></div>
-  <div class="wrap">
-    <p class="eyebrow">Fotografía deportiva · Liga del Este</p>
-    <h1 id="h1">Cada partido merece su <em>frame.</em></h1>
-    <p class="sub">Un equipo de fotógrafos deportivos en la cancha para capturar la pasión, el esfuerzo y los momentos que merecen quedarse para siempre.</p>
-    <div class="cta">
-      <button class="btn p" data-book>Reservar cobertura</button>
-      <button class="btn" data-photos>Ver fotos de la jornada</button>
+  <!-- MODAL: RESERVA EN 3 PASOS -->
+  <dialog class="modal" id="bk" aria-labelledby="bkTitle">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div class="modal-head-top">
+          <span class="mono-tag" id="bkStepLabel">PASO 1 DE 3</span>
+          <button class="modal-close" type="button" data-close="bk" aria-label="Cerrar ventana">×</button>
+        </div>
+        <div class="progress-bars" aria-hidden="true">
+          <span class="is-on"></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h2 class="modal-title" id="bkTitle">¿Qué necesitas?</h2>
+      </div>
+      <div class="modal-body" id="bkBody"></div>
     </div>
-  </div>
-</section>
+  </dialog>
 
-<div class="ticker" aria-hidden="true"><div class="tt">
-  <span>Team Matchday</span><span>My Player Experience</span><span>Liga del Este</span><span>Entrega digital HD</span><span>Fútbol base RD</span>
-  <span>Team Matchday</span><span>My Player Experience</span><span>Liga del Este</span><span>Entrega digital HD</span><span>Fútbol base RD</span>
-</div></div>
-
-<!-- STATS -->
-<section class="stats"><div class="wrap grid g4">
-  <div class="stat rv"><b>25–40</b><span>fotos editadas por partido de equipo</span></div>
-  <div class="stat rv"><b>HD</b><span>entrega digital en alta resolución</span></div>
-  <div class="stat rv"><b>1:1</b><span>un fotógrafo asignado a cada partido</span></div>
-  <div class="stat rv"><b>100%</b><span>fútbol base real, en la cancha</span></div>
-</div></section>
-
-<!-- FOTOS DE LA JORNADA -->
-<section id="jornada" class="jornada"><div class="wrap">
-  <div class="jor-in rv">
-    <div>
-      <p class="eyebrow">Fotos de la jornada</p>
-      <h2>Mira las fotos de la última jornada.</h2>
-      <p class="sub"><b id="jorDet"></b> Déjanos tus datos y te damos acceso a la galería completa en Google Drive.</p>
+  <!-- MODAL: FOTOS DE LA JORNADA -->
+  <dialog class="modal" id="ph" aria-labelledby="phTitle">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div class="modal-head-top">
+          <span class="mono-tag">GALERÍA GOOGLE DRIVE</span>
+          <button class="modal-close" type="button" data-close="ph" aria-label="Cerrar ventana">×</button>
+        </div>
+        <h2 class="modal-title" id="phTitle">Fotos de la jornada</h2>
+      </div>
+      <div class="modal-body" id="phBody"></div>
     </div>
-    <button class="btn p" data-photos>Ver fotos de la jornada</button>
-  </div>
-</div></section>
+  </dialog>
 
-<!-- SERVICIOS -->
-<section id="servicios"><div class="wrap">
-  <div class="head"><p class="eyebrow">Servicios</p><h2>Elige cómo contar la historia</h2></div>
-  <div class="grid g2">
-    <article class="card big rv">
-      <span class="tag ghost">Para equipos</span>
-      <h3>Team Matchday</h3>
-      <p class="sub">La historia completa de tu equipo, desde el primer minuto hasta el pitazo final.</p>
-      <p class="price"><small>Desde</small> <span id="pTeam"></span> <small>por equipo y partido</small></p>
-      <p class="excl">Precio exclusivo Liga del Este</p>
-      <ul class="ck-list">
-        <li>Una fotografía grupal oficial.</li>
-        <li>Entre 25 y 40 fotografías editadas del encuentro.</li>
-        <li>Jugadas, celebraciones, emociones y momentos destacados.</li>
-        <li>Cuerpo técnico y ambiente deportivo.</li>
-        <li>Galería digital para el equipo y sus redes.</li>
-      </ul>
-      <button class="btn p" data-book="team">Reservar para mi equipo</button>
-      <p class="note">Duración, disponibilidad y cantidad final de fotografías se confirman al reservar.</p>
-    </article>
-    <article class="card big alt rv">
-      <span class="tag ghost">Para familias</span>
-      <h3>My Player Experience</h3>
-      <p class="sub">Tu jugador tiene una historia que merece ser contada. Un fotógrafo de nuestro equipo sigue sus mejores momentos durante el partido.</p>
-      <ul class="ck-list">
-        <li>Seguimiento fotográfico personalizado.</li>
-        <li>Paquetes de 3, 6 o 10 fotos editadas.</li>
-        <li>Entrega digital privada.</li>
-      </ul>
-      <a class="btn" href="#paquetes">Ver paquetes</a>
-      <p class="note">Las fotografías dependen de la participación del jugador y de las condiciones del partido.</p>
-    </article>
-  </div>
-
-  <div class="head sm" id="paquetes"><p class="eyebrow">My Player</p><h2>Paquetes para jugador</h2></div>
-  <div class="grid g3 pks" role="radiogroup" aria-label="Paquetes para jugador"></div>
-</div></section>
-
-<!-- LIGA -->
-<section id="liga" class="liga"><div class="wrap">
-  <div class="liga-in rv">
-    <div>
-      <p class="eyebrow">Liga del Este</p>
-      <h2>Precios exclusivos para la Liga del Este.</h2>
-      <p class="sub">Todos los precios de esta página son exclusivos para equipos y familias de academias que participan en la Liga del Este. Verificamos la participación al confirmar la reserva.</p>
-      <p class="sub">¿Tu equipo no juega en la Liga del Este? Escríbenos y te enviamos una cotización.</p>
+  <!-- LIGHTBOX GALERÍA -->
+  <dialog class="lightbox" id="lb" aria-label="Visor de fotografía">
+    <div class="lb-inner">
+      <button class="lb-close" type="button" id="lbClose" aria-label="Cerrar visor">×</button>
+      <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Foto anterior">‹</button>
+      <figure class="lb-figure">
+        <img id="lbImg" src="" alt="">
+        <figcaption class="lb-caption">
+          <span class="lb-cat" id="lbCat"></span>
+          <span class="lb-cap" id="lbCap"></span>
+          <span class="lb-idx" id="lbIdx"></span>
+        </figcaption>
+      </figure>
+      <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Foto siguiente">›</button>
     </div>
-    <ul class="liga-list">
-      <li><b>Team Matchday · desde <span class="lp" id="lTeam"></span></b><span>Cobertura completa de tu equipo por partido.</span></li>
-      <li><b>My Player · desde <span class="lp" id="lPlayer"></span></b><span>Paquetes de 3, 6 o 10 fotos editadas de tu jugador.</span></li>
-      <li><b>Temporada completa · a cotizar</b><span>Propuestas para academias de la liga que quieren cobertura toda la temporada.</span></li>
-    </ul>
-  </div>
-</div></section>
+  </dialog>
 
-<!-- GALERIA -->
-<section id="galeria"><div class="wrap">
-  <div class="head"><p class="eyebrow">Galería</p><h2>Momentos que hablan por sí solos.</h2></div>
-  <div class="filters" role="group" aria-label="Filtros de galería"></div>
-  <div class="gal"></div>
-</div></section>
-
-<!-- PROCESO -->
-<section id="como" class="band"><div class="wrap">
-  <div class="head"><p class="eyebrow">Proceso</p><h2>Cómo funciona</h2></div>
-  <ol class="grid g3 steps">
-    <li class="step rv"><span class="n">01</span><h3>Reserva</h3><p>Elige equipo o paquete de jugador y comparte los datos del partido por WhatsApp.</p></li>
-    <li class="step rv"><span class="n">02</span><h3>Asignamos fotógrafo</h3><p>Confirmamos la fecha y asignamos a un fotógrafo de nuestro equipo para tu partido.</p></li>
-    <li class="step rv"><span class="n">03</span><h3>Recibe tus fotos</h3><p>Seleccionamos y editamos las mejores imágenes y te las entregamos en digital.</p></li>
-  </ol>
-</div></section>
-
-<!-- PROPUESTA -->
-<section id="reservar"><div class="wrap">
-  <div class="cta-card rv">
-    <p class="eyebrow">Academias, clubes y organizadores</p>
-    <h2>El fútbol también se cuenta en imágenes.</h2>
-    <p class="sub">Jornadas completas, torneos y temporadas: armamos la cobertura con los fotógrafos que tu evento necesite.</p>
-    <div class="cta"><button class="btn p" data-book="proposal">Solicitar una propuesta</button><button class="btn" data-book>Reservar un partido</button></div>
-  </div>
-</div></section>
-
-<!-- FAQ -->
-<section id="faq" class="band"><div class="wrap narrow">
-  <div class="head"><p class="eyebrow">FAQ</p><h2>Preguntas frecuentes</h2></div>
-  <div class="faq"></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <a class="logo" href="#inicio" aria-label="R-Frames, inicio">
-    <svg class="mark" viewBox="0 0 80 80" aria-hidden="true"><path class="c" d="M10 26V10h16M54 10h16v16M70 54v16H54M26 70H10V54"/><path class="r" d="M30 60V21h12a10 10 0 0 1 0 20H30M41 41l11 19"/></svg>
-    <span>R<b>-</b>FRAMES</span>
-  </a>
-  <p>Fotografía deportiva · Liga del Este · República Dominicana</p>
-  <p>WhatsApp <a id="waLink" href="#" target="_blank" rel="noopener">809-461-6157</a> · © <span id="yr"></span> R-Frames</p>
-</div></footer>
-
-<dialog class="lb" aria-label="Vista ampliada"><button class="x" aria-label="Cerrar">×</button><button class="nv pv" aria-label="Anterior">‹</button><button class="nv nx" aria-label="Siguiente">›</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
-<dialog class="m" id="ph" aria-labelledby="phT"><div class="mh"><h3 id="phT">Fotos de la jornada</h3><button aria-label="Cerrar" id="phX">×</button></div><div class="mb" id="phB"></div></dialog>
-<dialog class="m" id="bk" aria-labelledby="bkT"><div class="mh"><h3 id="bkT">Reservar</h3><button aria-label="Cerrar" id="bkX">×</button></div><div class="mb" id="bkB"></div></dialog>
-
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
