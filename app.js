@@ -5,15 +5,17 @@
     whatsapp: "18094616157",
     whatsappDisplay: "809-461-6157",
     jornada: {
-      detalle: "Liga del Este · Jornada más reciente",
+      detalle: "Jornada más reciente",
       sheetUrl: "https://script.google.com/macros/s/AKfycbxGYJyGw8l7QDbA_hJmnqSIeoh2ufgO6GbldeVrAECSTw0dMsvSJjCt686BVU83lm-v6A/exec",
       driveUrl: "https://drive.google.com/drive/folders/1YBGg7PbnTM2XTMwWw4z9ChZ2kalPg4ES",
     },
     packages: {
-      Starter: { name: "Starter", fotos: "3 fotos", price: "RD$350" },
-      Pro: { name: "Pro", fotos: "6 fotos", price: "RD$600" },
-      Elite: { name: "Elite", fotos: "10 fotos", price: "RD$900" },
+      Starter: { name: "Starter", fotos: "3 fotos", price: "RD$600", offer: "RD$350" },
+      Pro: { name: "Pro", fotos: "6 fotos", price: "RD$900", offer: "RD$600" },
+      Elite: { name: "Elite", fotos: "10 fotos", price: "RD$1,300", offer: "RD$900" },
     },
+    // Código de oferta: con él, los paquetes quedan al precio "offer".
+    offerCode: "LIGADELESTE",
     photos: [
       { src: "img/g1.jpg", cat: "equipos", label: "Equipos", cap: "Equipo antes del encuentro" },
       { src: "img/g3.jpg", cat: "accion", label: "Acción", cap: "Disputa del balón" },
@@ -28,6 +30,7 @@
   };
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const normCode = (v) => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   const esc = (str) =>
@@ -71,7 +74,7 @@
 
   const navLinks = $$(".nav-links a");
   const mobLinks = $$(".mob-nav a[data-sec]");
-  const trackedIds = ["inicio", "jornada", "servicios", "paquetes", "liga", "galeria", "faq"];
+  const trackedIds = ["inicio", "jornada", "servicios", "paquetes", "oferta", "galeria", "faq"];
   if ("IntersectionObserver" in window) {
     const secObs = new IntersectionObserver(
       (entries) => {
@@ -280,7 +283,7 @@
         </div>
         <label class="ck">
           <input id="c_ph" type="checkbox" required>
-          <span>Acepto que R-Frames guarde estos datos y me contacte sobre fotos y servicios conforme a las <a class="text-link" href="politicas.html#privacidad" target="_blank" rel="noopener">políticas de privacidad</a>. *</span>
+          <span>Acepto que IR Frames guarde estos datos y me contacte sobre fotos y servicios conforme a las <a class="text-link" href="politicas.html#privacidad" target="_blank" rel="noopener">políticas de privacidad</a>. *</span>
         </label>
         <p class="form-err" id="phErr" hidden></p>
         <button class="btn btn-primary btn-block" id="phGo" type="submit">Ver fotos</button>
@@ -507,10 +510,13 @@
           <div class="field full">
             <label for="f_pkg">Paquete</label>
             <select id="f_pkg">
-              <option value="Starter" ${S.pkg === "Starter" ? "selected" : ""}>Starter — 3 fotos — RD$350</option>
-              <option value="Pro" ${S.pkg === "Pro" ? "selected" : ""}>Pro — 6 fotos — RD$600</option>
-              <option value="Elite" ${S.pkg === "Elite" ? "selected" : ""}>Elite — 10 fotos — RD$900</option>
+              ${Object.values(CONFIG.packages).map((p) => `<option value="${p.name}" ${S.pkg === p.name ? "selected" : ""}>${p.name} — ${p.fotos} — ${p.price} (${p.offer} con código)</option>`).join("")}
             </select>
+          </div>
+          <div class="field full">
+            <label for="f_code">Código de oferta (opcional)</label>
+            <input id="f_code" value="${val("codigo")}" placeholder="Ej. LIGADELESTE" autocapitalize="characters" autocomplete="off">
+            <small class="field-hint" id="f_code_hint" aria-live="polite"></small>
           </div>
           <div class="field full">
             <label for="f_rep">Nombre del padre, madre o representante *</label>
@@ -621,6 +627,29 @@
     const form = $("#bkForm", bkBody);
     const err = $("#bkErr", bkBody);
 
+    const codeIn = $("#f_code", bkBody);
+    const pkgIn = $("#f_pkg", bkBody);
+    const updateCodeHint = () => {
+      const hint = $("#f_code_hint", bkBody);
+      if (!codeIn || !hint) return;
+      const raw = normCode(codeIn.value);
+      const p = CONFIG.packages[pkgIn?.value] || CONFIG.packages.Pro;
+      codeIn.closest(".field")?.classList.remove("is-invalid");
+      if (!raw) {
+        hint.textContent = `Precio regular: ${p.price}. ¿Tienes código? Escríbelo aquí.`;
+        hint.className = "field-hint";
+      } else if (raw === CONFIG.offerCode) {
+        hint.textContent = `Código aplicado: ${p.name} a ${p.offer} (antes ${p.price}).`;
+        hint.className = "field-hint is-ok";
+      } else {
+        hint.textContent = "Código no válido. Déjalo vacío para el precio regular.";
+        hint.className = "field-hint is-bad";
+      }
+    };
+    codeIn?.addEventListener("input", updateCodeHint);
+    pkgIn?.addEventListener("change", updateCodeHint);
+    updateCodeHint();
+
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
       $$(".field", form).forEach((f) => f.classList.remove("is-invalid"));
@@ -640,6 +669,13 @@
       if (waDigits.length < 8 || waDigits.length > 15) {
         missing = true;
         $("#f_wa", form)?.closest(".field")?.classList.add("is-invalid");
+      }
+
+      if (codeIn && normCode(codeIn.value) && normCode(codeIn.value) !== CONFIG.offerCode) {
+        codeIn.closest(".field")?.classList.add("is-invalid");
+        err.textContent = "El código de oferta no es válido. Revísalo o déjalo vacío para el precio regular.";
+        err.hidden = false;
+        return;
       }
 
       if (missing) {
@@ -667,6 +703,7 @@
         S.pkg = $("#f_pkg").value;
         selectPackage(S.pkg);
         S.d = {
+          codigo: normCode($("#f_code").value),
           rep: $("#f_rep").value.trim(),
           jugador: $("#f_jug").value.trim(),
           numero: $("#f_num").value.trim(),
@@ -708,7 +745,7 @@
         ...(S.d.rival ? [["Rival", S.d.rival]] : []),
         ["Publicación de imágenes", S.d.pub],
         ...(S.d.obs ? [["Observaciones", S.d.obs]] : []),
-        ["Tarifa referencia", "Desde RD$3,000 (Liga del Este)"],
+        ["Tarifa referencia", "Desde RD$3,000"],
       ];
     }
 
@@ -716,7 +753,12 @@
       const p = CONFIG.packages[S.pkg] || CONFIG.packages.Pro;
       return [
         ["Servicio", `My Player Experience — ${p.name}`],
-        ["Paquete", `${p.name} (${p.fotos}) · ${p.price}`],
+        ...(S.d.codigo === CONFIG.offerCode
+          ? [
+              ["Paquete", `${p.name} (${p.fotos}) · ${p.offer} con código (regular ${p.price})`],
+              ["Código de oferta", `${CONFIG.offerCode} · participación por verificar al confirmar`],
+            ]
+          : [["Paquete", `${p.name} (${p.fotos}) · ${p.price}`]]),
         ["Representante", S.d.rep],
         ["Jugador", `${S.d.jugador} (#${S.d.numero})`],
         ["Academia", S.d.academia],
@@ -742,8 +784,8 @@
     setProgress(3, "Confirmar por WhatsApp");
     const lines = buildSummaryLines();
     const header = S.kind === "proposal"
-      ? "*R-Frames — Solicitud de propuesta*"
-      : "*R-Frames — Nueva reserva*";
+      ? "*IR Frames — Solicitud de propuesta*"
+      : "*IR Frames — Nueva reserva*";
     const msg = `${header}\n\n${lines.map(([a, b]) => `*${a}:* ${b}`).join("\n")}\n\nEstado: pendiente de confirmación.`;
     const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 

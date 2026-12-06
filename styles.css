@@ -1129,7 +1129,7 @@ a {
   margin-top: auto;
 }
 
-/* LIGA DEL ESTE */
+/* OFERTA / CÓDIGO (bloque dividido) */
 .liga-split {
   display: grid;
   gap: 36px;
@@ -2308,3 +2308,49 @@ dialog.lightbox::backdrop {
     transition: none;
   }
 }
+
+/* OFERTA CON CÓDIGO */
+.pkg-price .pkg-offer {
+  display: inline-block;
+  color: var(--ac);
+  font-weight: 600;
+}
+.pkg-price .pkg-offer b {
+  letter-spacing: 0.06em;
+}
+.offer-code {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 22px;
+  margin-bottom: 22px;
+  border: 1.5px dashed var(--ac);
+  border-radius: var(--r-md);
+  background: rgba(198, 255, 46, 0.06);
+}
+.offer-code strong {
+  font-family: var(--disp);
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ac);
+}
+.liga-row-body h3 .price-old {
+  color: var(--mut);
+  font-weight: 400;
+  margin-right: 6px;
+  text-decoration-thickness: 2px;
+}
+.liga-row-body h3 small {
+  font-size: 0.6em;
+  color: var(--mut);
+  font-weight: 500;
+}
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.field-hint.is-ok { color: var(--ac); }
+.field-hint.is-bad { color: var(--err); }

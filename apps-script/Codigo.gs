@@ -1,5 +1,5 @@
 /**
- * R-Frames — guarda en esta hoja los contactos de quienes piden ver las fotos de la jornada.
+ * IR Frames — guarda en esta hoja los contactos de quienes piden ver las fotos de la jornada.
  * Pega este código en Extensiones > Apps Script de tu Google Sheet y publícalo como
  * "Aplicación web" (ver FOTOS-JORNADA.md).
  */
@@ -35,5 +35,5 @@ function doPost(e) {
 }
 
 function doGet() {
-  return ContentService.createTextOutput('R-Frames: registro de contactos activo.');
+  return ContentService.createTextOutput('IR Frames: registro de contactos activo.');
 }

@@ -7,12 +7,12 @@ Quien ya dejó sus datos en ese teléfono o computadora entra directo la próxim
 ## Configuración (una sola vez)
 
 ### 1. La carpeta de Drive
-1. Crea una carpeta en Google Drive, por ejemplo «R-Frames · Fotos de la jornada».
+1. Crea una carpeta en Google Drive, por ejemplo «IR Frames · Fotos de la jornada».
 2. Clic derecho → **Compartir** → en «Acceso general» elige **Cualquier persona con el enlace** → **Lector**.
 3. Copia el enlace.
 
 ### 2. La hoja de contactos
-1. Entra a **sheets.new** con la cuenta de Google de R-Frames. Ponle nombre, por ejemplo «R-Frames · Contactos».
+1. Entra a **sheets.new** con la cuenta de Google de IR Frames. Ponle nombre, por ejemplo «IR Frames · Contactos».
 2. Menú **Extensiones → Apps Script**.
 3. Borra lo que aparece y pega todo el contenido de `apps-script/Codigo.gs`. Guarda (icono de disquete).
 4. Arriba a la derecha: **Implementar → Nueva implementación**.
@@ -32,7 +32,7 @@ sheetUrl: "URL QUE TERMINA EN /exec",
 
 ## Cada semana
 1. Sube las fotos nuevas a la **misma carpeta** de Drive (puedes borrar o mover las anteriores a una subcarpeta).
-2. Cambia el texto `detalle` en `CONFIG.jornada`, por ejemplo `"Liga del Este · Jornada 9 · 29 de noviembre."` (opcional).
+2. Cambia el texto `detalle` en `CONFIG.jornada`, por ejemplo `"Jornada 9 · 29 de noviembre."` (opcional).
 3. Sube el cambio a GitHub.
 
 ## Importante

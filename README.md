@@ -1,13 +1,14 @@
-# R-Frames
+# IR Frames
 
-Sitio web de **R-Frames** — fotografía deportiva para la Liga del Este (República Dominicana).
+Sitio web de **IR Frames** — fotografía deportiva de fútbol base (República Dominicana). Isaac Rijo Frames.
 
 Sitio estático (HTML + CSS + JS), sin dependencias. Listo para GitHub Pages.
 
 ## Editar contenido
 Todo lo que cambia a menudo está al inicio de `app.js`, en `CONFIG`:
 - `whatsapp`: número que recibe las reservas.
-- `team.price` y `packages`: precios (RD$).
+- `packages`: precio regular (`price`) y precio con código (`offer`), en RD$.
+- `offerCode`: el código de oferta (hoy `LIGADELESTE`).
 - `deliveryTime`, `advance`, `refundPolicy`: textos de las preguntas frecuentes.
 - `photos`: fotos de la galería (archivos en `img/`).
 
