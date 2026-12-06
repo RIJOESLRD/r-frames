@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px;overflow:hidden;background:#080908}
+  .card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:Inter,sans-serif;color:#f4f6f3}
+  .photo{position:absolute;inset:0;background:url(../img/hero.jpg) 62% 72%/1290px auto no-repeat;filter:saturate(1.05) contrast(1.05)}
+  .shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(8,9,8,.97) 0%,rgba(8,9,8,.92) 34%,rgba(8,9,8,.55) 56%,rgba(8,9,8,.08) 78%,rgba(8,9,8,.25) 100%),
+    linear-gradient(0deg,rgba(8,9,8,.85) 0%,rgba(8,9,8,0) 34%)}
+  /* esquinas del visor */
+  .vf{position:absolute;width:46px;height:46px;border:0 solid #c6ff2e}
+  .vf.tl{top:26px;left:26px;border-top-width:5px;border-left-width:5px}
+  .vf.tr{top:26px;right:26px;border-top-width:5px;border-right-width:5px}
+  .vf.bl{bottom:26px;left:26px;border-bottom-width:5px;border-left-width:5px}
+  .vf.br{bottom:26px;right:26px;border-bottom-width:5px;border-right-width:5px}
+  .hud{position:absolute;top:44px;right:92px;font:600 14px 'JetBrains Mono',monospace;letter-spacing:.12em;color:rgba(244,246,243,.8);display:flex;gap:10px;align-items:center}
+  .rec{width:11px;height:11px;border-radius:50%;background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+  .focus{position:absolute;left:796px;top:118px;width:112px;height:112px;border:2px solid rgba(198,255,46,.85);border-radius:6px}
+  .focus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c6ff2e}
+  .content{position:absolute;left:78px;top:66px;width:640px}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand svg{width:64px;height:64px}
+  .word{font-family:Anton,Impact,sans-serif;font-size:40px;letter-spacing:.04em;line-height:1}
+  .word b{font-weight:400;color:#c6ff2e}
+  .sub{font:600 11.5px Inter,sans-serif;letter-spacing:.32em;color:#9ba59d;margin-top:6px}
+  .chip{display:inline-flex;align-items:center;gap:10px;margin-top:44px;padding:9px 16px;border:1.5px solid rgba(198,255,46,.55);border-radius:999px;background:rgba(198,255,46,.08);font:600 14px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#e9f7c9}
+  .chip i{width:8px;height:8px;border-radius:50%;background:#c6ff2e}
+  h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:104px;line-height:.94;letter-spacing:.005em;margin-top:22px;text-transform:uppercase}
+  h1 span{color:#c6ff2e}
+  .foot{position:absolute;left:78px;bottom:58px;display:flex;gap:14px;align-items:center;font:600 18px Inter,sans-serif;color:#dfe5de}
+  .foot .dot{width:6px;height:6px;border-radius:50%;background:#c6ff2e}
+  .cta{position:absolute;right:78px;bottom:52px;padding:14px 26px;border-radius:999px;background:#c6ff2e;color:#0b0c0b;font:700 19px Inter,sans-serif}
+</style></head>
+<body><div class="card">
+  <div class="photo"></div><div class="shade"></div>
+  <div class="vf tl"></div><div class="vf tr"></div><div class="vf bl"></div><div class="vf br"></div>
+  <div class="hud"><span class="rec"></span>REC · AF-C · RAW HD</div>
+  <div class="focus"></div>
+  <div class="content">
+    <div class="brand">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <rect width="80" height="80" rx="16" fill="#0b0c0b"/>
+        <path d="M8 22V8h14M58 8h14v14M72 58v14H58M22 72H8V58" fill="none" stroke="#c6ff2e" stroke-width="5" stroke-linecap="square"/>
+        <path d="M25 24v32M38 56V24h7a8 8 0 0 1 0 16h-7M46 40l10 16" fill="none" stroke="#f4f6f3" stroke-width="7" stroke-linecap="square"/>
+      </svg>
+      <div><div class="word">IR <b>FRAMES</b></div><div class="sub">ISAAC RIJO FRAMES</div></div>
+    </div>
+    <div class="chip"><i></i>FOTOGRAFÍA DEPORTIVA · FÚTBOL BASE · RD</div>
+    <h1>Cada partido<br>merece su <span>frame.</span></h1>
+  </div>
+  <div class="foot">Team Matchday<span class="dot"></span>My Player<span class="dot"></span>Fotos de la jornada</div>
+  <div class="cta">Reserva por WhatsApp →</div>
+</div></body></html>
