@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /design/
+Disallow: /apps-script/
+
+Sitemap: https://irframes.com/sitemap.xml
