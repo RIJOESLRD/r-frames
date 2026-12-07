@@ -27,4 +27,9 @@ y abre http://localhost:8000
 ## Imagen al compartir el link (WhatsApp, Facebook)
 
 - La portada es `img/og-cover.jpg` (1200×630). Su diseño editable está en `design/portada-compartir.html`.
-- Las etiquetas `og:` de `index.html` y `politicas.html` usan la dirección completa `https://rijoeslrd.github.io/r-frames/`. Cuando pongas el dominio propio, cambia esa dirección ahí.
+- Las etiquetas `og:` de `index.html` y `politicas.html` usan la dirección completa `https://irframes.com/`.
+
+## Dominio
+
+- `irframes.com` (GoDaddy). El archivo `CNAME` lo conecta con GitHub Pages.
+- DNS en GoDaddy: 4 registros A `@` → 185.199.108.153, .109.153, .110.153, .111.153, y CNAME `www` → `rijoeslrd.github.io`.
