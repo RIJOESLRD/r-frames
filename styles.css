@@ -1637,10 +1637,20 @@ a {
   }
 }
 
+.footer-brand {
+  flex-shrink: 0;
+}
+
 .footer-brand p {
   margin: 8px 0 0;
   font-size: 13.5px;
+  line-height: 1.6;
   color: var(--mut);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .footer-brand p { white-space: normal; }
 }
 
 .footer-links {
